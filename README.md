@@ -134,14 +134,14 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 ### Contributions &amp; Code Footprint
 
 <!-- STATS:START -->
-> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`791` contributions** · **`445` commits** · **`97` pull requests** · **`42` PR reviews** · **`202` issues** · **`7` stars**
+> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`793` contributions** · **`447` commits** · **`97` pull requests** · **`42` PR reviews** · **`202` issues** · **`7` stars**
 
 <details open>
 <summary><strong>Contribution Details by Repository</strong> — commits, PRs &amp; code reviews</summary>
 
 | Repository | Commits | Pull Requests | PR Reviews | Role / Area |
 | :--- | :---: | :---: | :---: | :--- |
-| [`Voice-Authentication`](https://github.com/ithyaash3090/Voice-Authentication) | `203` | `50` | `3` | Windows 11 offline voice logon (v3.0.0 release & docs) |
+| [`Voice-Authentication`](https://github.com/ithyaash3090/Voice-Authentication) | `204` | `50` | `3` | Windows 11 offline voice logon (v3.0.0 release & docs) |
 | [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | `154` | `25` | `35` | MIMIC-IV ICU deterioration ML & adaptive controller |
 | [`Intel-IoT-Club-2026-2027/intel-iot-club-website`](https://github.com/Intel-IoT-Club-2026-2027/intel-iot-club-website) | `51` | `16` | `0` | Next.js 16 club platform, navigation & accessibility QA |
 | [`AI-Based-Fake-Identity-Detector-System`](https://github.com/ithyaash3090/AI-Based-Fake-Identity-Detector-System) | `22` | `4` | `4` | Offline passport MRZ OCR, ELA forensics & ArcFace matching |
@@ -149,14 +149,9 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 
 </details>
 
-```text
-Python       ████████████████████░░░░   84.4%
-C#           █░░░░░░░░░░░░░░░░░░░░░░░    5.6%
-C++          █░░░░░░░░░░░░░░░░░░░░░░░    4.1%
-JavaScript   █░░░░░░░░░░░░░░░░░░░░░░░    2.5%
-HTML         ░░░░░░░░░░░░░░░░░░░░░░░░    1.7%
-Other        ░░░░░░░░░░░░░░░░░░░░░░░░    1.7%
-```
+<div align="center">
+  <img alt="Code Footprint — Language Breakdown" src="./assets/lang-bar.svg" width="100%" />
+</div>
 <!-- STATS:END -->
 
 <div align="center">
@@ -175,6 +170,6 @@ Other        ░░░░░░░░░░░░░░░░░░░░░░�
 &nbsp;
 <a href="https://www.linkedin.com/in/ithyaash-s-1aaa49377"><kbd>&nbsp;LinkedIn ↗&nbsp;</kbd></a>
 &nbsp;
-<a href="mailto:ithyaash3090@gmail.com"><kbd>&nbsp;ithyaash3090@gmail.com&nbsp;</kbd></a>
+<a href="mailto:ithyaash3090@gmail.com"><kbd>&nbsp;Email ↗&nbsp;</kbd></a>
 &nbsp;
 <a href="https://github.com/ithyaash3090?tab=repositories"><kbd>&nbsp;All Repositories ↗&nbsp;</kbd></a>

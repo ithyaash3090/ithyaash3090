@@ -10,11 +10,12 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from generate_pixel_sky import write_sky
+from generate_pixel_sky import draw_pixel_text, text_pixel_width, write_sky
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "ithyaash3090")
 ROOT = Path(__file__).resolve().parent.parent
 README_PATH = ROOT / "README.md"
+LANG_BAR_PATH = ROOT / "assets" / "lang-bar.svg"
 
 PROJECTS_PATH = ROOT / "projects.json"
 
@@ -96,6 +97,17 @@ query($login: String!) {
 """
 
 IGNORED_LANGUAGES = {"Batchfile", "Inno Setup", "Makefile", "Shell"}
+
+LANG_COLORS = {
+    "Python": "#38bdf8",
+    "C#": "#a78bfa",
+    "C++": "#fb7185",
+    "JavaScript": "#facc15",
+    "TypeScript": "#60a5fa",
+    "HTML": "#fb923c",
+    "CSS": "#c084fc",
+    "Other": "#94a3b8",
+}
 
 REPO_NOTES = {
     "ithyaash3090/Voice-Authentication": "Windows 11 offline voice logon (v3.0.0 release & docs)",
@@ -221,13 +233,6 @@ def fetch_github_data(username: str, token: str) -> dict:
     }
 
 
-def make_bar(pct: float, width: int = 24) -> str:
-    """Build a crisp Unicode block progress bar."""
-    filled = round((pct / 100.0) * width)
-    filled = max(0, min(width, filled))
-    return ("█" * filled) + ("░" * (width - filled))
-
-
 def render_working_block(data: dict) -> str:
     """Render the Currently Working On repositories section."""
     rows = [
@@ -241,8 +246,81 @@ def render_working_block(data: dict) -> str:
     return "\n".join(rows)
 
 
+def write_lang_bar_svg(languages: list[dict]) -> None:
+    """Render an animated 8-bit pixel language footprint bar SVG (240x36 scaled 4x)."""
+    gw, gh = 240, 36
+    scale = 4
+    parts: list[str] = [
+        f'<rect x="0" y="0" width="{gw}" height="{gh}" fill="#0b0f19"/>',
+        f'<rect x="0" y="0" width="{gw}" height="1" fill="#1e293b"/>',
+        f'<rect x="0" y="{gh - 1}" width="{gw}" height="1" fill="#1e293b"/>',
+        # Corner pixel accents
+        '<rect x="2" y="2" width="1" height="1" fill="#34d399"/>',
+        '<rect x="237" y="2" width="1" height="1" fill="#38bdf8"/>',
+        '<rect x="2" y="33" width="1" height="1" fill="#38bdf8"/>',
+        '<rect x="237" y="33" width="1" height="1" fill="#34d399"/>',
+    ]
+
+    # Top-left & top-right pixel labels
+    parts.extend(draw_pixel_text("CODE FOOTPRINT", 8, 4, "#f8fafc", "#020617", scale=1))
+    top_lang = languages[0] if languages else {"name": "PYTHON", "pct": 100.0}
+    badge_txt = f"{top_lang['name']} {top_lang['pct']:.1f}%"
+    bx = gw - text_pixel_width(badge_txt, 1) - 8
+    parts.extend(draw_pixel_text(badge_txt, bx, 4, "#34d399", "#020617", scale=1))
+
+    # Segmented pixel bar (x=8..232 -> width=224, y=13..16 -> height=4)
+    bar_x0, bar_y, bar_w, bar_h = 8, 13, 224, 4
+    parts.append(f'<rect x="{bar_x0}" y="{bar_y}" width="{bar_w}" height="{bar_h}" fill="#172033"/>')
+
+    cursor = bar_x0
+    for idx, lang in enumerate(languages):
+        col = LANG_COLORS.get(lang["name"], "#94a3b8")
+        seg_w = max(2, round((lang["pct"] / 100.0) * bar_w))
+        if idx == len(languages) - 1:
+            seg_w = max(1, (bar_x0 + bar_w) - cursor)
+        else:
+            seg_w = min(seg_w, (bar_x0 + bar_w) - cursor)
+        if seg_w <= 0:
+            continue
+        parts.append(f'<rect x="{cursor}" y="{bar_y}" width="{seg_w}" height="{bar_h}" fill="{col}"/>')
+        parts.append(f'<rect x="{cursor}" y="{bar_y}" width="{seg_w}" height="1" fill="#ffffff" opacity="0.25"/>')
+        cursor += seg_w
+
+    # Animated subtle pixel glint sweeping across the bar
+    parts.append(
+        f'<g opacity="0">'
+        f'<rect x="{bar_x0}" y="{bar_y}" width="6" height="{bar_h}" fill="#ffffff"/>'
+        f'<animateTransform attributeName="transform" type="translate" values="0,0;{bar_w - 6},0;{bar_w - 6},0" keyTimes="0;0.35;1" dur="5.5s" repeatCount="indefinite"/>'
+        f'<animate attributeName="opacity" values="0;0.35;0.35;0;0" keyTimes="0;0.05;0.3;0.36;1" dur="5.5s" repeatCount="indefinite"/>'
+        f"</g>"
+    )
+
+    # 2x3 pixel legend grid
+    short_names = {"JavaScript": "JS", "TypeScript": "TS"}
+    for idx, lang in enumerate(languages[:6]):
+        col = LANG_COLORS.get(lang["name"], "#94a3b8")
+        col_idx = idx % 3
+        row_idx = idx // 3
+        lx = 8 + col_idx * 78
+        ly = 20 + row_idx * 8
+        label = f"{short_names.get(lang['name'], lang['name'])} {lang['pct']:.1f}%"
+        parts.append(f'<rect x="{lx}" y="{ly + 1}" width="3" height="3" fill="{col}"/>')
+        parts.extend(draw_pixel_text(label, lx + 5, ly, "#cbd5e1", None, scale=1))
+
+    LANG_BAR_PATH.parent.mkdir(parents=True, exist_ok=True)
+    svg = (
+        f'<svg width="{gw * scale}" height="{gh * scale}" viewBox="0 0 {gw} {gh}" '
+        f'shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" '
+        f'role="img" aria-label="Code Footprint Language Breakdown">\n'
+        + "\n".join(parts)
+        + "\n</svg>\n"
+    )
+    LANG_BAR_PATH.write_text(svg, encoding="utf-8")
+    print(f"Wrote {LANG_BAR_PATH}")
+
+
 def render_stats_block(data: dict) -> str:
-    """Render highlighted contributions summary, per-repo table, and language bars."""
+    """Render highlighted contributions summary, per-repo table, and pixel language bar."""
     summary = (
         f"> $\\color{{#34d399}}\\textsf{{\\textbf{{★ 12-MONTH HIGHLIGHTS}}}}$ — "
         f"**`{data['total_contributions']:,}` contributions** · "
@@ -266,13 +344,13 @@ def render_stats_block(data: dict) -> str:
         )
     repo_table.extend(["", "</details>"])
 
-    lang_lines = ["```text"]
-    for lang in data["languages"]:
-        bar = make_bar(lang["pct"], width=24)
-        lang_lines.append(f"{lang['name']:<12} {bar}  {lang['pct']:5.1f}%")
-    lang_lines.append("```")
+    lang_img = (
+        '<div align="center">\n'
+        '  <img alt="Code Footprint — Language Breakdown" src="./assets/lang-bar.svg" width="100%" />\n'
+        "</div>"
+    )
 
-    return "\n".join([summary, *repo_table, "", *lang_lines])
+    return "\n".join([summary, *repo_table, "", lang_img])
 
 
 def replace_section(content: str, start: str, end: str, body: str) -> str:
@@ -336,8 +414,9 @@ def main() -> None:
     content = replace_section(content, WORKING_START, WORKING_END, render_working_block(data))
     content = replace_section(content, STATS_START, STATS_END, render_stats_block(data))
     README_PATH.write_text(content, encoding="utf-8")
+    write_lang_bar_svg(data["languages"])
     write_sky(xp=data["total_contributions"])
-    print("Updated PROJECTS, WORKING, STATS, and pixel-sky XP.")
+    print("Updated PROJECTS, WORKING, STATS, lang-bar, and pixel-sky XP.")
 
 
 if __name__ == "__main__":

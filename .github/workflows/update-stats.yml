@@ -36,8 +36,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain README.md assets/pixel-sky.svg)" ]; then
-            git add README.md assets/pixel-sky.svg
+          if [ -n "$(git status --porcelain README.md assets/pixel-sky.svg assets/lang-bar.svg)" ]; then
+            git add README.md assets/pixel-sky.svg assets/lang-bar.svg
             git commit -m "chore(profile): refresh pixel sky, tiles & contribution stats"
             git push
           else
