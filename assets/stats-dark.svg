@@ -1,0 +1,27 @@
+<svg width="900" height="196" viewBox="0 0 900 196" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Activity &amp; Language Breakdown">
+  <defs>
+    <clipPath id="langBarClip">
+      <rect x="482" y="74" width="384" height="10" rx="5"/>
+    </clipPath>
+  </defs>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- Left Card: GitHub Activity -->
+    <rect x="1" y="1" width="438" height="194" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+    <text x="32" y="36" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2">GITHUB ACTIVITY (12M)</text>
+    <text x="32" y="72" fill="#f0f6fc" font-size="28" font-weight="800">780</text>
+    <text x="406" y="70" fill="#8b949e" font-size="12.5" font-weight="500" text-anchor="end">total contributions</text>
+    <line x1="32" y1="84" x2="406" y2="84" stroke="#30363d" stroke-width="1"/>
+    <text x="32" y="108" fill="#8b949e" font-size="12.5" font-weight="500">Commits</text><text x="204" y="108" fill="#e6edf3" font-size="13" font-weight="700" text-anchor="end">437</text><text x="227" y="108" fill="#8b949e" font-size="12.5" font-weight="500">Pull Requests</text><text x="399" y="108" fill="#e6edf3" font-size="13" font-weight="700" text-anchor="end">95</text><text x="32" y="136" fill="#8b949e" font-size="12.5" font-weight="500">PR Reviews</text><text x="204" y="136" fill="#e6edf3" font-size="13" font-weight="700" text-anchor="end">42</text><text x="227" y="136" fill="#8b949e" font-size="12.5" font-weight="500">Issues</text><text x="399" y="136" fill="#e6edf3" font-size="13" font-weight="700" text-anchor="end">202</text><text x="32" y="164" fill="#8b949e" font-size="12.5" font-weight="500">Repo Stars</text><text x="204" y="164" fill="#e6edf3" font-size="13" font-weight="700" text-anchor="end">6</text><text x="227" y="164" fill="#8b949e" font-size="12.5" font-weight="500">Owned Repos</text><text x="399" y="164" fill="#e6edf3" font-size="13" font-weight="700" text-anchor="end">3</text>
+
+    <!-- Right Card: Language Breakdown -->
+    <rect x="452" y="1" width="447" height="194" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+    <text x="482" y="36" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2">OWNED REPO LANGUAGES</text>
+    <text x="482" y="60" fill="#8b949e" font-size="12.5" font-weight="500">Code distribution across primary repositories</text>
+    <rect x="482" y="74" width="384" height="10" rx="5" fill="#21262d"/>
+    <g clip-path="url(#langBarClip)">
+      <rect x="482.00" y="74" width="321.64" height="10" fill="#3572A5"/><rect x="803.64" y="74" width="23.95" height="10" fill="#7355dd"/><rect x="827.60" y="74" width="17.50" height="10" fill="#f34b7d"/><rect x="845.10" y="74" width="8.33" height="10" fill="#f1e05a"/><rect x="853.43" y="74" width="6.68" height="10" fill="#e34c26"/><rect x="860.11" y="74" width="5.89" height="10" fill="#8b949e"/>
+    </g>
+    <circle cx="487" cy="106" r="4.5" fill="#3572A5"/><text x="498" y="110" fill="#e6edf3" font-size="12.5" font-weight="600">Python</text><text x="660" y="110" fill="#8b949e" font-size="12" font-weight="500" text-anchor="end">83.8%</text><circle cx="683" cy="106" r="4.5" fill="#7355dd"/><text x="694" y="110" fill="#e6edf3" font-size="12.5" font-weight="600">C#</text><text x="856" y="110" fill="#8b949e" font-size="12" font-weight="500" text-anchor="end">6.2%</text><circle cx="487" cy="134" r="4.5" fill="#f34b7d"/><text x="498" y="138" fill="#e6edf3" font-size="12.5" font-weight="600">C++</text><text x="660" y="138" fill="#8b949e" font-size="12" font-weight="500" text-anchor="end">4.6%</text><circle cx="683" cy="134" r="4.5" fill="#f1e05a"/><text x="694" y="138" fill="#e6edf3" font-size="12.5" font-weight="600">JavaScript</text><text x="856" y="138" fill="#8b949e" font-size="12" font-weight="500" text-anchor="end">2.2%</text><circle cx="487" cy="162" r="4.5" fill="#e34c26"/><text x="498" y="166" fill="#e6edf3" font-size="12.5" font-weight="600">HTML</text><text x="660" y="166" fill="#8b949e" font-size="12" font-weight="500" text-anchor="end">1.7%</text><circle cx="683" cy="162" r="4.5" fill="#8b949e"/><text x="694" y="166" fill="#e6edf3" font-size="12.5" font-weight="600">Other</text><text x="856" y="166" fill="#8b949e" font-size="12" font-weight="500" text-anchor="end">1.5%</text>
+  </g>
+</svg>
