@@ -16,6 +16,7 @@ USERNAME = os.environ.get("GITHUB_USERNAME", "ithyaash3090")
 ROOT = Path(__file__).resolve().parent.parent
 README_PATH = ROOT / "README.md"
 LANG_BAR_PATH = ROOT / "assets" / "lang-bar.svg"
+SKYLINE_PATH = ROOT / "assets" / "contrib-skyline.svg"
 
 PROJECTS_PATH = ROOT / "projects.json"
 
@@ -38,6 +39,15 @@ query($login: String!) {
       totalIssueContributions
       contributionCalendar {
         totalContributions
+        months {
+          name
+          totalWeeks
+        }
+        weeks {
+          contributionDays {
+            contributionCount
+          }
+        }
       }
       commitContributionsByRepository(maxRepositories: 6) {
         repository {
@@ -222,6 +232,8 @@ def fetch_github_data(username: str, token: str) -> dict:
 
     return {
         "total_contributions": contrib["contributionCalendar"]["totalContributions"],
+        "calendar_months": contrib["contributionCalendar"]["months"],
+        "calendar_weeks": contrib["contributionCalendar"]["weeks"],
         "commits": contrib["totalCommitContributions"],
         "prs": contrib["totalPullRequestContributions"],
         "reviews": contrib["totalPullRequestReviewContributions"],
@@ -319,14 +331,133 @@ def write_lang_bar_svg(languages: list[dict]) -> None:
     print(f"Wrote {LANG_BAR_PATH}")
 
 
+def write_skyline_svg(data: dict) -> None:
+    """Render an 8-bit pixel-city skyline contribution graph SVG from 52-week GraphQL data."""
+    gw, gh = 240, 86
+    scale = 4
+    weeks = data.get("calendar_weeks", [])
+    months = data.get("calendar_months", [])
+    total = data["total_contributions"]
+
+    parts: list[str] = [
+        f'<rect x="0" y="0" width="{gw}" height="{gh}" fill="#0d081d"/>',
+        f'<rect x="0" y="0" width="{gw}" height="1" fill="#231942"/>',
+        f'<rect x="0" y="{gh - 1}" width="{gw}" height="1" fill="#231942"/>',
+    ]
+
+    # Top header text
+    handle_txt = f"@{USERNAME}"
+    parts.extend(draw_pixel_text(handle_txt, 10, 5, "#f472b6", "#05030d", scale=1))
+    count_txt = f"{total:,} CONTRIBUTIONS (12M)"
+    cx = gw - text_pixel_width(count_txt, 1) - 10
+    parts.extend(draw_pixel_text(count_txt, cx, 5, "#94a3b8", "#05030d", scale=1))
+
+    # Twinkling stars and 4-point pixel sparkles in upper sky
+    sparkles = [
+        (16, 18, "#e2e8f0", True), (46, 22, "#94a3b8", False), (88, 16, "#f472b6", True),
+        (124, 24, "#cbd5e1", False), (156, 19, "#38bdf8", True), (192, 16, "#fde047", True),
+        (220, 22, "#e2e8f0", False),
+    ]
+    for sx, sy, col, blink in sparkles:
+        dur = f"{2.6 + (sx % 3) * 0.7:.1f}s"
+        anim = f'<animate attributeName="opacity" values="1;0.25;1" dur="{dur}" repeatCount="indefinite"/>' if blink else ""
+        parts.append(
+            f'<g opacity="0.85">'
+            f'<rect x="{sx}" y="{sy - 1}" width="1" height="3" fill="{col}"/>'
+            f'<rect x="{sx - 1}" y="{sy}" width="3" height="1" fill="{col}"/>'
+            f"{anim}</g>"
+        )
+
+    tiny_stars = [
+        (28, 28), (34, 17), (62, 31), (74, 21), (104, 29), (112, 18),
+        (138, 32), (144, 15), (170, 28), (182, 23), (206, 27), (228, 31),
+    ]
+    for tx, ty in tiny_stars:
+        parts.append(f'<rect x="{tx}" y="{ty}" width="1" height="1" fill="#64748b" opacity="0.7"/>')
+
+    # Weekly skyline towers (x starts at 14, 4px pitch -> 53*4 = 212px)
+    base_y = 71
+    week_totals = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in weeks]
+    max_week = max(week_totals) if week_totals and max(week_totals) > 0 else 1
+
+    start_x = 14
+    for w_idx, w in enumerate(weeks[:53]):
+        days = w["contributionDays"]
+        w_sum = sum(d["contributionCount"] for d in days)
+        bx = start_x + w_idx * 4
+
+        if w_sum == 0:
+            # Low ground pedestal
+            parts.append(f'<rect x="{bx}" y="{base_y - 3}" width="3" height="3" fill="#1b1433"/>')
+            parts.append(f'<rect x="{bx}" y="{base_y - 3}" width="3" height="1" fill="#4c1d95" opacity="0.75"/>')
+            parts.append(f'<rect x="{bx + 1}" y="{base_y - 1}" width="1" height="1" fill="#475569" opacity="0.5"/>')
+            continue
+
+        height = 6 + round(((w_sum / max_week) ** 0.72) * 44)
+        by = base_y - height
+        parts.append(f'<rect x="{bx}" y="{by}" width="3" height="{height}" fill="#231942"/>')
+
+        # Roof cap color by intensity
+        roof_col = "#34d399" if w_sum >= max_week * 0.65 else ("#38bdf8" if w_sum >= max_week * 0.3 else "#f472b6")
+        parts.append(f'<rect x="{bx}" y="{by}" width="3" height="1" fill="{roof_col}"/>')
+
+        # Lit pixel windows inside tower
+        win_colors = ("#fde047", "#f472b6", "#38bdf8", "#a78bfa")
+        for wy in range(by + 2, base_y - 1, 2):
+            for col_off in (0, 2):
+                seed = (w_idx * 13 + wy * 7 + col_off * 5) % 11
+                day_val = days[(wy + col_off) % len(days)]["contributionCount"] if days else 0
+                if day_val > 0 or seed < 4:
+                    wcol = win_colors[(w_idx + wy + col_off) % len(win_colors)]
+                    if seed == 0:
+                        parts.append(
+                            f'<rect x="{bx + col_off}" y="{wy}" width="1" height="1" fill="{wcol}">'
+                            f'<animate attributeName="opacity" values="1;0.2;1" dur="3.8s" begin="{(w_idx % 5)*0.4:.1f}s" repeatCount="indefinite"/>'
+                            f"</rect>"
+                        )
+                    else:
+                        parts.append(f'<rect x="{bx + col_off}" y="{wy}" width="1" height="1" fill="{wcol}" opacity="0.9"/>')
+
+    # Dashed baseline under skyline
+    for gx in range(12, 228, 4):
+        parts.append(f'<rect x="{gx}" y="73" width="3" height="1" fill="#fb7185" opacity="0.75"/>')
+
+    # Month labels along bottom (skip first if partial < 2 weeks so labels don't collide)
+    w_cursor = 0
+    for m_idx, m in enumerate(months):
+        tw = m["totalWeeks"]
+        if not (m_idx == 0 and tw < 2) and w_cursor < 51:
+            mx = start_x + w_cursor * 4
+            if mx <= 216:
+                parts.extend(draw_pixel_text(m["name"][:3].upper(), mx, 77, "#94a3b8", None, scale=1))
+        w_cursor += tw
+
+    SKYLINE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    svg = (
+        f'<svg width="{gw * scale}" height="{gh * scale}" viewBox="0 0 {gw} {gh}" '
+        f'shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" '
+        f'role="img" aria-label="GitHub Skyline Contribution Graph — {total} contributions">\n'
+        + "\n".join(parts)
+        + "\n</svg>\n"
+    )
+    SKYLINE_PATH.write_text(svg, encoding="utf-8")
+    print(f"Wrote {SKYLINE_PATH}")
+
+
 def render_stats_block(data: dict) -> str:
-    """Render highlighted contributions summary, per-repo table, and pixel language bar."""
+    """Render highlighted contributions summary, skyline, per-repo table, and pixel language bar."""
     summary = (
         f"> $\\color{{#34d399}}\\textsf{{\\textbf{{★ 12-MONTH HIGHLIGHTS}}}}$ — "
         f"**`{data['total_contributions']:,}` contributions** · "
         f"**`{data['commits']:,}` commits** · **`{data['prs']:,}` pull requests** · "
         f"**`{data['reviews']:,}` PR reviews** · **`{data['issues']:,}` issues** · "
         f"**`{data['stars']:,}` stars**\n"
+    )
+
+    skyline_img = (
+        '<div align="center">\n'
+        '  <img alt="Pixel Skyline Contribution Graph" src="./assets/contrib-skyline.svg" width="100%" />\n'
+        "</div>"
     )
 
     repo_table = [
@@ -350,7 +481,7 @@ def render_stats_block(data: dict) -> str:
         "</div>"
     )
 
-    return "\n".join([summary, *repo_table, "", lang_img])
+    return "\n".join([summary, skyline_img, "", *repo_table, "", lang_img])
 
 
 def replace_section(content: str, start: str, end: str, body: str) -> str:
@@ -415,8 +546,9 @@ def main() -> None:
     content = replace_section(content, STATS_START, STATS_END, render_stats_block(data))
     README_PATH.write_text(content, encoding="utf-8")
     write_lang_bar_svg(data["languages"])
+    write_skyline_svg(data)
     write_sky(xp=data["total_contributions"])
-    print("Updated PROJECTS, WORKING, STATS, lang-bar, and pixel-sky XP.")
+    print("Updated PROJECTS, WORKING, STATS, lang-bar, skyline, and pixel-sky XP.")
 
 
 if __name__ == "__main__":

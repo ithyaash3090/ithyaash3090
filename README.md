@@ -131,10 +131,26 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 
 ---
 
+### Tech Stack
+
+| Domain | Tools &amp; Frameworks |
+| :--- | :--- |
+| $\color{#10b981}\textsf{\textbf{◆ BIOMETRICS / SPEECH}}$ | <kbd>Python</kbd> <kbd>ONNX Runtime</kbd> <kbd>ECAPA-TDNN</kbd> <kbd>Vosk</kbd> <kbd>Spectral Liveness</kbd> |
+| $\color{#38bdf8}\textsf{\textbf{◆ CLINICAL ML}}$ | <kbd>XGBoost</kbd> <kbd>LightGBM</kbd> <kbd>scikit-learn</kbd> <kbd>MIMIC-IV</kbd> <kbd>GroupKFold</kbd> |
+| $\color{#fbbf24}\textsf{\textbf{◆ VISION / OCR}}$ | <kbd>OpenCV</kbd> <kbd>DeepFace ArcFace</kbd> <kbd>Tesseract OCR</kbd> <kbd>ELA Forensics</kbd> |
+| $\color{#a78bfa}\textsf{\textbf{◆ SYSTEMS / DESKTOP}}$ | <kbd>C++</kbd> <kbd>C#</kbd> <kbd>Win32 CredProv</kbd> <kbd>Inno Setup</kbd> |
+| $\color{#f472b6}\textsf{\textbf{◆ WEB / APIS / QA}}$ | <kbd>TypeScript</kbd> <kbd>Next.js 16</kbd> <kbd>React 19</kbd> <kbd>Tailwind v4</kbd> <kbd>FastAPI</kbd> <kbd>Streamlit</kbd> <kbd>Playwright</kbd> |
+
+---
+
 ### Contributions &amp; Code Footprint
 
 <!-- STATS:START -->
-> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`793` contributions** · **`447` commits** · **`97` pull requests** · **`42` PR reviews** · **`202` issues** · **`7` stars**
+> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`794` contributions** · **`448` commits** · **`97` pull requests** · **`42` PR reviews** · **`202` issues** · **`7` stars**
+
+<div align="center">
+  <img alt="Pixel Skyline Contribution Graph" src="./assets/contrib-skyline.svg" width="100%" />
+</div>
 
 <details open>
 <summary><strong>Contribution Details by Repository</strong> — commits, PRs &amp; code reviews</summary>
@@ -154,13 +170,17 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 </div>
 <!-- STATS:END -->
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake.svg" />
-    <img alt="Animated GitHub Contribution Snake" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake-dark.svg" width="100%" />
-  </picture>
-</div>
+<details>
+  <summary><strong>Animated Contribution Snake</strong> — watch the snake eat across the 52-week grid</summary>
+  <br />
+  <div align="center">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake.svg" />
+      <img alt="Animated GitHub Contribution Snake" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake-dark.svg" width="100%" />
+    </picture>
+  </div>
+</details>
 
 ---
 
