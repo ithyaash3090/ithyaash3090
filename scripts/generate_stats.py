@@ -247,65 +247,68 @@ def render_working_block(data: dict) -> str:
 
 
 def write_lang_bar_svg(languages: list[dict]) -> None:
-    """Render an animated 8-bit pixel language footprint bar SVG (240x36 scaled 4x)."""
-    gw, gh = 240, 36
-    scale = 4
+    """Render an animated 8-bit pixel language footprint bar SVG (480x54 scaled 2x)."""
+    gw, gh = 480, 54
+    scale = 2
     parts: list[str] = [
         f'<rect x="0" y="0" width="{gw}" height="{gh}" fill="#0b0f19"/>',
-        f'<rect x="0" y="0" width="{gw}" height="1" fill="#1e293b"/>',
-        f'<rect x="0" y="{gh - 1}" width="{gw}" height="1" fill="#1e293b"/>',
+        f'<rect x="0" y="0" width="{gw}" height="2" fill="#1e293b"/>',
+        f'<rect x="0" y="{gh - 2}" width="{gw}" height="2" fill="#1e293b"/>',
         # Corner pixel accents
-        '<rect x="2" y="2" width="1" height="1" fill="#34d399"/>',
-        '<rect x="237" y="2" width="1" height="1" fill="#38bdf8"/>',
-        '<rect x="2" y="33" width="1" height="1" fill="#38bdf8"/>',
-        '<rect x="237" y="33" width="1" height="1" fill="#34d399"/>',
+        '<rect x="4" y="4" width="2" height="2" fill="#34d399"/>',
+        f'<rect x="{gw - 6}" y="4" width="2" height="2" fill="#38bdf8"/>',
+        f'<rect x="4" y="{gh - 6}" width="2" height="2" fill="#38bdf8"/>',
+        f'<rect x="{gw - 6}" y="{gh - 6}" width="2" height="2" fill="#34d399"/>',
     ]
 
-    # Top-left & top-right pixel labels
-    parts.extend(draw_pixel_text("CODE FOOTPRINT", 8, 4, "#f8fafc", "#020617", scale=1))
+    # Top-left & top-right pixel labels at scale=2 (twice the size of legend text)
+    parts.extend(draw_pixel_text("CODE FOOTPRINT", 16, 7, "#f8fafc", "#020617", scale=2))
     top_lang = languages[0] if languages else {"name": "PYTHON", "pct": 100.0}
     badge_txt = f"{top_lang['name']} {top_lang['pct']:.1f}%"
-    bx = gw - text_pixel_width(badge_txt, 1) - 8
-    parts.extend(draw_pixel_text(badge_txt, bx, 4, "#34d399", "#020617", scale=1))
+    bx = gw - text_pixel_width(badge_txt, 2) - 16
+    parts.extend(draw_pixel_text(badge_txt, bx, 7, "#34d399", "#020617", scale=2))
 
-    # Segmented pixel bar (x=8..232 -> width=224, y=13..16 -> height=4)
-    bar_x0, bar_y, bar_w, bar_h = 8, 13, 224, 4
+    # Segmented pixel bar (x=16..464 -> width=448, y=26..33 -> height=8)
+    bar_x0, bar_y, bar_w, bar_h = 16, 26, 448, 8
     parts.append(f'<rect x="{bar_x0}" y="{bar_y}" width="{bar_w}" height="{bar_h}" fill="#172033"/>')
 
     cursor = bar_x0
     for idx, lang in enumerate(languages):
         col = LANG_COLORS.get(lang["name"], "#94a3b8")
-        seg_w = max(2, round((lang["pct"] / 100.0) * bar_w))
+        seg_w = max(4, round((lang["pct"] / 100.0) * bar_w))
         if idx == len(languages) - 1:
-            seg_w = max(1, (bar_x0 + bar_w) - cursor)
+            seg_w = max(2, (bar_x0 + bar_w) - cursor)
         else:
             seg_w = min(seg_w, (bar_x0 + bar_w) - cursor)
         if seg_w <= 0:
             continue
         parts.append(f'<rect x="{cursor}" y="{bar_y}" width="{seg_w}" height="{bar_h}" fill="{col}"/>')
-        parts.append(f'<rect x="{cursor}" y="{bar_y}" width="{seg_w}" height="1" fill="#ffffff" opacity="0.25"/>')
+        parts.append(f'<rect x="{cursor}" y="{bar_y}" width="{seg_w}" height="2" fill="#ffffff" opacity="0.25"/>')
         cursor += seg_w
 
     # Animated subtle pixel glint sweeping across the bar
     parts.append(
         f'<g opacity="0">'
-        f'<rect x="{bar_x0}" y="{bar_y}" width="6" height="{bar_h}" fill="#ffffff"/>'
-        f'<animateTransform attributeName="transform" type="translate" values="0,0;{bar_w - 6},0;{bar_w - 6},0" keyTimes="0;0.35;1" dur="5.5s" repeatCount="indefinite"/>'
+        f'<rect x="{bar_x0}" y="{bar_y}" width="12" height="{bar_h}" fill="#ffffff"/>'
+        f'<animateTransform attributeName="transform" type="translate" values="0,0;{bar_w - 12},0;{bar_w - 12},0" keyTimes="0;0.35;1" dur="5.5s" repeatCount="indefinite"/>'
         f'<animate attributeName="opacity" values="0;0.35;0.35;0;0" keyTimes="0;0.05;0.3;0.36;1" dur="5.5s" repeatCount="indefinite"/>'
         f"</g>"
     )
 
-    # 2x3 pixel legend grid
+    # Compact legend at scale=1 (half the height of title) along a clean single row
     short_names = {"JavaScript": "JS", "TypeScript": "TS"}
-    for idx, lang in enumerate(languages[:6]):
+    lx = 16
+    ly = 40
+    for lang in languages[:6]:
         col = LANG_COLORS.get(lang["name"], "#94a3b8")
-        col_idx = idx % 3
-        row_idx = idx // 3
-        lx = 8 + col_idx * 78
-        ly = 20 + row_idx * 8
         label = f"{short_names.get(lang['name'], lang['name'])} {lang['pct']:.1f}%"
-        parts.append(f'<rect x="{lx}" y="{ly + 1}" width="3" height="3" fill="{col}"/>')
-        parts.extend(draw_pixel_text(label, lx + 5, ly, "#cbd5e1", None, scale=1))
+        lw = text_pixel_width(label, 1)
+        item_w = 8 + lw
+        if lx + item_w > gw - 16:
+            break
+        parts.append(f'<rect x="{lx}" y="{ly + 1}" width="5" height="5" fill="{col}"/>')
+        parts.extend(draw_pixel_text(label, lx + 8, ly, "#cbd5e1", None, scale=1))
+        lx += item_w + 12
 
     LANG_BAR_PATH.parent.mkdir(parents=True, exist_ok=True)
     svg = (

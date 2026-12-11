@@ -124,9 +124,9 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 <!-- WORKING:START -->
 | Repository | Focus | Stack | Last Active |
 | :--- | :--- | :--- | :--- |
-| [`Voice-Authentication`](https://github.com/ithyaash3090/Voice-Authentication) | Windows 11 offline voice logon (v3.0.0 release & docs) | `Python` | `11 Dec 2026` |
+| [`Voice-Authentication`](https://github.com/ithyaash3090/Voice-Authentication) | Offline Windows 11 Biometric Voice Logon Engine (Vosk + ECAPA-TDNN ONNX + Spectral Liveness) | `Python` | `11 Dec 2026` |
 | [`AI-Based-Fake-Identity-Detector-System`](https://github.com/ithyaash3090/AI-Based-Fake-Identity-Detector-System) | Offline Passport Verification & ArcFace Biometric Matching Engine | `Python` | `11 Dec 2026` |
-| [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | MIMIC-IV ICU deterioration ML & adaptive controller | `Python` | `11 Dec 2026` |
+| [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | MIMIC-IV Clinical Deterioration Forecasting & Bounded Adaptive ICU Ventilator Controller | `Python` | `11 Dec 2026` |
 <!-- WORKING:END -->
 
 ---
@@ -146,7 +146,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 ### Contributions &amp; Code Footprint
 
 <!-- STATS:START -->
-> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`795` contributions** · **`449` commits** · **`97` pull requests** · **`42` PR reviews** · **`202` issues** · **`7` stars**
+> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`796` contributions** · **`450` commits** · **`97` pull requests** · **`42` PR reviews** · **`202` issues** · **`7` stars**
 
 <details open>
 <summary><strong>Contribution Details by Repository</strong> — commits, PRs &amp; code reviews</summary>
