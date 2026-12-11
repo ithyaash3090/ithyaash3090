@@ -21,19 +21,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate dark and light stats SVGs
+      - name: Update README stats block
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python scripts/generate_stats.py
 
-      - name: Commit updated stats if changed
+      - name: Commit README if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain assets/stats-dark.svg assets/stats-light.svg)" ]; then
-            git add assets/stats-dark.svg assets/stats-light.svg
-            git commit -m "chore(stats): refresh profile activity SVGs"
+          if [ -n "$(git status --porcelain README.md)" ]; then
+            git add README.md
+            git commit -m "chore(stats): refresh README activity block"
             git push
           else
             echo "No stats changes detected."
