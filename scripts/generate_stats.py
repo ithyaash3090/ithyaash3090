@@ -10,6 +10,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from generate_pixel_sky import write_sky
+
 USERNAME = os.environ.get("GITHUB_USERNAME", "ithyaash3090")
 ROOT = Path(__file__).resolve().parent.parent
 README_PATH = ROOT / "README.md"
@@ -334,7 +336,8 @@ def main() -> None:
     content = replace_section(content, WORKING_START, WORKING_END, render_working_block(data))
     content = replace_section(content, STATS_START, STATS_END, render_stats_block(data))
     README_PATH.write_text(content, encoding="utf-8")
-    print("Updated PROJECTS, WORKING, and STATS blocks in README.md.")
+    write_sky(xp=data["total_contributions"])
+    print("Updated PROJECTS, WORKING, STATS, and pixel-sky XP.")
 
 
 if __name__ == "__main__":

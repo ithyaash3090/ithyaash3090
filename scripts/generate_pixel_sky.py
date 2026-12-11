@@ -26,7 +26,7 @@ FONT_5X7: dict[str, list[str]] = {
     "M": ["#...#", "##.##", "#.#.#", "#...#", "#...#", "#...#", "#...#"],
     "N": ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"],
     "O": [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
-    "P": ["####.", "#...#", "#...#", "####.", "#....", "#....", "...."],
+    "P": ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."],
     "Q": [".###.", "#...#", "#...#", "#...#", "#.#.#", "#..#.", ".##.#"],
     "R": ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"],
     "S": [".####", "#....", "#....", ".###.", "....#", "....#", "####."],
@@ -51,13 +51,14 @@ FONT_5X7: dict[str, list[str]] = {
     ".": [".....", ".....", ".....", ".....", ".....", "..#..", "..#.."],
     "-": [".....", ".....", ".....", ".###.", ".....", ".....", "....."],
     "/": ["....#", "...#.", "...#.", "..#..", ".#...", ".#...", "#...."],
+    "&": [".##..", "#..#.", "#.#..", ".#...", "#.#.#", "#..#.", ".##.#"],
     "@": [".###.", "#...#", "#.###", "#.#.#", "#.###", "#....", ".###."],
     " ": [".....", ".....", ".....", ".....", ".....", ".....", "....."],
 }
 
 PHASES = {
     "morning": {
-        "label": "MORNING",
+        "mood": "COFFEE & COMPILERS",
         "sky": ["#2b4c7e", "#4b79a1", "#e59866", "#f8c471"],
         "hill_far": "#3a506b",
         "hill_near": "#243b4a",
@@ -70,13 +71,13 @@ PHASES = {
         "sub": "#fef08a",
         "celestial": "sun",
         "celestial_color": "#fde047",
-        "celestial_glow": "#fb923c",
         "stars": False,
         "windows": False,
         "accent": "#fbbf24",
+        "hud_bg": "#1e293b",
     },
     "afternoon": {
-        "label": "DAYLIGHT",
+        "mood": "SHIPPING LOCAL AI",
         "sky": ["#1d4ed8", "#2563eb", "#38bdf8", "#7dd3fc"],
         "hill_far": "#3b6e8c",
         "hill_near": "#1e5162",
@@ -89,13 +90,13 @@ PHASES = {
         "sub": "#e0f2fe",
         "celestial": "sun",
         "celestial_color": "#fef08a",
-        "celestial_glow": "#facc15",
         "stars": False,
         "windows": False,
         "accent": "#38bdf8",
+        "hud_bg": "#0f172a",
     },
     "evening": {
-        "label": "DUSK",
+        "mood": "GOLDEN HOUR BUILDS",
         "sky": ["#1e1b4b", "#581c87", "#be185d", "#f97316"],
         "hill_far": "#311042",
         "hill_near": "#1e0c2b",
@@ -108,13 +109,13 @@ PHASES = {
         "sub": "#fed7aa",
         "celestial": "sun",
         "celestial_color": "#fb923c",
-        "celestial_glow": "#f43f5e",
         "stars": True,
         "windows": True,
         "accent": "#fb7185",
+        "hud_bg": "#1e1b4b",
     },
     "night": {
-        "label": "NIGHT",
+        "mood": "LATE NIGHT COMMITS",
         "sky": ["#060913", "#0b1120", "#111c33", "#172554"],
         "hill_far": "#0f172a",
         "hill_near": "#090f1d",
@@ -127,10 +128,10 @@ PHASES = {
         "sub": "#5eead4",
         "celestial": "moon",
         "celestial_color": "#fef9c3",
-        "celestial_glow": "#fde047",
         "stars": True,
         "windows": True,
         "accent": "#34d399",
+        "hud_bg": "#0f172a",
     },
 }
 
@@ -144,6 +145,11 @@ def get_phase(hour: int) -> str:
     if 17 <= hour < 20:
         return "evening"
     return "night"
+
+
+def text_pixel_width(text: str, scale: int = 1) -> int:
+    """Calculate total pixel width of bitmap text."""
+    return max(0, len(text) * 6 * scale - scale)
 
 
 def draw_pixel_text(
@@ -178,10 +184,10 @@ def draw_pixel_text(
 def draw_cloud(x0: int, y0: int, color: str, dur: str, dx: int) -> str:
     """Draw a drifting 8-bit pixel cloud."""
     pattern = [
-        "....████....",
-        "..████████..",
-        ".██████████.",
-        "████████████",
+        "....██████....",
+        "..██████████..",
+        ".████████████.",
+        "██████████████",
     ]
     rects = []
     for r, row in enumerate(pattern):
@@ -196,23 +202,23 @@ def draw_cloud(x0: int, y0: int, color: str, dur: str, dx: int) -> str:
     )
 
 
-def generate_svg(now_ist: datetime | None = None) -> str:
-    """Build the 160x38 animated pixel-art sky SVG scaled crisply to 960x228."""
+def generate_svg(now_ist: datetime | None = None, xp: int = 783) -> str:
+    """Build the 240x56 animated pixel-art sky SVG scaled crisply to 960x224."""
     if now_ist is None:
         now_ist = datetime.now(IST)
 
     phase_key = get_phase(now_ist.hour)
     p = PHASES[phase_key]
-    gw, gh = 160, 38
-    scale = 6
+    gw, gh = 240, 56
+    scale = 4
     parts: list[str] = []
 
-    # 1. Stepped pixel sky bands + checker dither transitions
+    # 1. Stepped pixel sky bands + checker dither transitions (rows 0..45)
     band_rows = [
-        (0, 8, p["sky"][0], p["sky"][1]),
-        (8, 16, p["sky"][1], p["sky"][2]),
-        (16, 24, p["sky"][2], p["sky"][3]),
-        (24, 31, p["sky"][3], p["sky"][3]),
+        (0, 12, p["sky"][0], p["sky"][1]),
+        (12, 24, p["sky"][1], p["sky"][2]),
+        (24, 35, p["sky"][2], p["sky"][3]),
+        (35, 45, p["sky"][3], p["sky"][3]),
     ]
     for y_start, y_end, c1, c2 in band_rows:
         for y in range(y_start, y_end):
@@ -223,13 +229,13 @@ def generate_svg(now_ist: datetime | None = None) -> str:
             else:
                 parts.append(f'<rect x="0" y="{y}" width="{gw}" height="1" fill="{c1}"/>')
 
-    # 2. Animated stars + shooting star (Evening / Night)
+    # 2. Animated stars + shooting star (kept outside text box x: 6..136, y: 6..31)
     if p["stars"]:
         stars = [
-            (12, 3, "#fef08a", True), (24, 6, "#e2e8f0", False), (38, 2, "#38bdf8", True),
-            (55, 5, "#e2e8f0", False), (68, 3, "#fef08a", True), (83, 7, "#cbd5e1", False),
-            (96, 4, "#5eead4", True), (112, 2, "#e2e8f0", False), (121, 8, "#fef08a", True),
-            (149, 4, "#e2e8f0", False), (154, 9, "#38bdf8", True), (7, 10, "#cbd5e1", False),
+            (22, 3, "#fef08a", True), (58, 2, "#38bdf8", True), (94, 3, "#e2e8f0", False),
+            (132, 4, "#fef08a", True), (148, 8, "#cbd5e1", False), (156, 3, "#5eead4", True),
+            (168, 13, "#e2e8f0", False), (178, 5, "#fef08a", True), (206, 16, "#38bdf8", True),
+            (222, 18, "#e2e8f0", False), (233, 12, "#fef08a", True), (141, 17, "#cbd5e1", False),
         ]
         for sx, sy, col, blink in stars:
             if blink:
@@ -241,46 +247,43 @@ def generate_svg(now_ist: datetime | None = None) -> str:
             else:
                 parts.append(f'<rect x="{sx}" y="{sy}" width="1" height="1" fill="{col}" opacity="0.75"/>')
 
-        # Shooting star meteor streaking across the upper sky
+        # Shooting star meteor across right-center sky
         parts.append(
             '<g opacity="0">'
-            '<rect x="64" y="2" width="1" height="1" fill="#94a3b8"/>'
-            '<rect x="65" y="3" width="1" height="1" fill="#e2e8f0"/>'
-            '<rect x="66" y="4" width="1" height="1" fill="#ffffff"/>'
-            '<animateTransform attributeName="transform" type="translate" values="0,0;36,12;36,12" keyTimes="0;0.18;1" dur="7s" repeatCount="indefinite"/>'
+            '<rect x="132" y="3" width="1" height="1" fill="#94a3b8"/>'
+            '<rect x="133" y="4" width="1" height="1" fill="#e2e8f0"/>'
+            '<rect x="134" y="5" width="1" height="1" fill="#ffffff"/>'
+            '<animateTransform attributeName="transform" type="translate" values="0,0;44,15;44,15" keyTimes="0;0.18;1" dur="7s" repeatCount="indefinite"/>'
             '<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.03;0.16;0.2;1" dur="7s" repeatCount="indefinite"/>'
             "</g>"
         )
     else:
         # Gliding 3-pixel birds in Morning / Daylight
-        for bx, by, dur in ((74, 8, "14s"), (82, 11, "17s")):
+        for bx, by, dur in ((132, 10, "14s"), (144, 14, "17s"), (152, 8, "19s")):
             parts.append(
                 f'<g>'
                 f'<rect x="{bx}" y="{by}" width="1" height="1" fill="#1e293b"/>'
                 f'<rect x="{bx + 1}" y="{by + 1}" width="1" height="1" fill="#1e293b"/>'
                 f'<rect x="{bx + 2}" y="{by}" width="1" height="1" fill="#1e293b"/>'
-                f'<animateTransform attributeName="transform" type="translate" values="0,0;28,-2;0,0" dur="{dur}" repeatCount="indefinite"/>'
+                f'<animateTransform attributeName="transform" type="translate" values="0,0;34,-3;0,0" dur="{dur}" repeatCount="indefinite"/>'
                 f"</g>"
             )
 
-    # 3. Celestial body (Sun or Crescent Moon with subtle pulse aura)
+    # 3. Celestial body (clean Sun or Crescent Moon — no square box halo)
     if p["celestial"] == "sun":
-        sun_x = 136 if phase_key == "morning" else (126 if phase_key == "afternoon" else 140)
-        sun_y = 11 if phase_key in ("morning", "evening") else 6
-        parts.append(
-            f'<rect x="{sun_x - 1}" y="{sun_y - 1}" width="10" height="10" fill="{p["celestial_glow"]}" opacity="0.22">'
-            f'<animate attributeName="opacity" values="0.15;0.38;0.15" dur="3.4s" repeatCount="indefinite"/>'
-            f"</rect>"
-        )
+        sun_x = 156 if phase_key == "morning" else (150 if phase_key == "afternoon" else 160)
+        sun_y = 14 if phase_key in ("morning", "evening") else 7
         sun_pixels = [
-            "..████..",
-            ".██████.",
-            "████████",
-            "████████",
-            "████████",
-            "████████",
-            ".██████.",
-            "..████..",
+            "...████...",
+            ".████████.",
+            ".████████.",
+            "██████████",
+            "██████████",
+            "██████████",
+            "██████████",
+            ".████████.",
+            ".████████.",
+            "...████...",
         ]
         for r, row in enumerate(sun_pixels):
             for c, ch in enumerate(row):
@@ -289,21 +292,18 @@ def generate_svg(now_ist: datetime | None = None) -> str:
                         f'<rect x="{sun_x + c}" y="{sun_y + r}" width="1" height="1" fill="{p["celestial_color"]}"/>'
                     )
     else:
-        mx, my = 136, 5
-        parts.append(
-            f'<rect x="{mx - 1}" y="{my - 1}" width="10" height="10" fill="{p["celestial_glow"]}" opacity="0.12">'
-            f'<animate attributeName="opacity" values="0.08;0.22;0.08" dur="4s" repeatCount="indefinite"/>'
-            f"</rect>"
-        )
+        mx, my = 160, 6
         moon_pixels = [
-            "..████..",
-            ".████...",
-            "████....",
-            "████....",
-            "████....",
-            "████....",
-            ".████...",
-            "..████..",
+            "...████...",
+            ".█████....",
+            "█████.....",
+            "████......",
+            "████......",
+            "████......",
+            "████......",
+            "█████.....",
+            ".█████....",
+            "...████...",
         ]
         for r, row in enumerate(moon_pixels):
             for c, ch in enumerate(row):
@@ -311,40 +311,47 @@ def generate_svg(now_ist: datetime | None = None) -> str:
                     parts.append(
                         f'<rect x="{mx + c}" y="{my + r}" width="1" height="1" fill="{p["celestial_color"]}"/>'
                     )
+        # Subtle pixel sparkle next to moon instead of a square box
+        parts.append(
+            '<rect x="172" y="8" width="1" height="1" fill="#fef08a">'
+            '<animate attributeName="opacity" values="0.2;1;0.2" dur="3s" repeatCount="indefinite"/>'
+            "</rect>"
+        )
 
-    # 4. Drifting pixel clouds
-    parts.append(draw_cloud(86, 7, p["cloud"], "18s", 14))
-    parts.append(draw_cloud(110, 12, p["cloud"], "24s", -10))
+    # 4. Drifting pixel clouds (clear of text, moon, and XP HUD)
+    parts.append(draw_cloud(134, 24, p["cloud"], "18s", 12))
+    parts.append(draw_cloud(180, 20, p["cloud"], "24s", -10))
 
     # 5. Far pixel ridge (Western Ghats silhouette)
     far_heights = [
-        6, 7, 8, 9, 10, 10, 9, 8, 8, 9, 11, 12, 12, 11, 9, 8,
-        7, 7, 8, 9, 10, 11, 10, 9, 8, 7, 8, 9, 11, 13, 13, 12,
-        10, 9, 8, 8, 9, 10, 10, 9,
+        8, 9, 10, 12, 13, 13, 11, 10, 10, 12, 14, 16, 16, 14, 12, 10,
+        9, 9, 11, 13, 14, 15, 13, 12, 10, 9, 11, 13, 15, 17, 17, 15,
+        13, 11, 10, 10, 12, 14, 13, 11, 10, 11, 13, 14, 12, 10, 9, 10,
     ]
     for i, h in enumerate(far_heights):
-        x = i * 4
-        parts.append(f'<rect x="{x}" y="{31 - h}" width="4" height="{h}" fill="{p["hill_far"]}"/>')
+        x = i * 5
+        parts.append(f'<rect x="{x}" y="{45 - h}" width="5" height="{h}" fill="{p["hill_far"]}"/>')
 
-    # 6. Near pixel hills + campus/city pixel blocks on right
+    # 6. Near pixel hills + Coimbatore skyline on right
     near_heights = [
-        4, 5, 5, 6, 5, 4, 4, 5, 6, 7, 6, 5, 4, 4, 5, 6,
-        5, 4, 3, 4, 5, 5, 4, 3, 4, 5, 6, 5, 4, 4, 5, 6,
-        5, 4, 4, 5, 6, 5, 4, 4,
+        5, 6, 7, 8, 7, 6, 5, 6, 8, 9, 8, 7, 6, 5, 6, 8,
+        7, 6, 5, 6, 7, 7, 5, 4, 5, 6, 8, 7, 6, 5, 6, 8,
+        7, 6, 5, 6, 8, 7, 6, 5, 6, 7, 6, 5, 6, 7, 6, 5,
     ]
     for i, h in enumerate(near_heights):
-        x = i * 4
-        parts.append(f'<rect x="{x}" y="{31 - h}" width="4" height="{h}" fill="{p["hill_near"]}"/>')
+        x = i * 5
+        parts.append(f'<rect x="{x}" y="{45 - h}" width="5" height="{h}" fill="{p["hill_near"]}"/>')
 
     buildings = [
-        (104, 8, 6), (112, 11, 7), (121, 7, 5), (128, 13, 8), (138, 9, 6), (146, 10, 7),
+        (146, 11, 8), (156, 15, 9), (167, 10, 7), (176, 18, 10),
+        (188, 12, 8), (198, 20, 11), (211, 13, 8), (221, 16, 9),
     ]
     for bx, bh, bw in buildings:
-        by = 31 - bh
+        by = 45 - bh
         parts.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" fill="{p["city"]}"/>')
         if p["windows"]:
-            for wy in range(by + 2, 29, 3):
-                for wx in range(bx + 1, bx + bw - 1, 2):
+            for wy in range(by + 2, 42, 3):
+                for wx in range(bx + 2, bx + bw - 1, 2):
                     if (wx + wy) % 3 != 0:
                         if (wx + wy) % 7 == 0:
                             parts.append(
@@ -355,40 +362,56 @@ def generate_svg(now_ist: datetime | None = None) -> str:
                         else:
                             parts.append(f'<rect x="{wx}" y="{wy}" width="1" height="1" fill="#fde047"/>')
 
-    # Radio tower antenna + blinking red aviation beacon on tallest building (x=131)
-    parts.append(f'<rect x="131" y="15" width="1" height="3" fill="{p["city"]}"/>')
+    # Radio tower antenna + blinking red beacon on tallest building (x=203)
+    parts.append(f'<rect x="203" y="21" width="1" height="4" fill="{p["city"]}"/>')
     parts.append(
-        '<rect x="131" y="14" width="1" height="1" fill="#ef4444">'
+        '<rect x="203" y="20" width="1" height="1" fill="#ef4444">'
         '<animate attributeName="opacity" values="1;0.1;1" dur="1.6s" repeatCount="indefinite"/>'
         "</rect>"
     )
 
-    # 7. Shimmering pixel water strip (y=31..32)
-    parts.append(f'<rect x="0" y="31" width="{gw}" height="2" fill="{p["water"]}"/>')
-    for gx in range(8, 154, 14):
+    # 7. Shimmering pixel water strip (y=45..46)
+    parts.append(f'<rect x="0" y="45" width="{gw}" height="2" fill="{p["water"]}"/>')
+    for gx in range(10, 232, 16):
         dur = f"{2.4 + (gx % 3) * 0.7:.1f}s"
         parts.append(
-            f'<rect x="{gx}" y="31" width="3" height="1" fill="{p["water_glint"]}" opacity="0.45">'
+            f'<rect x="{gx}" y="45" width="4" height="1" fill="{p["water_glint"]}" opacity="0.45">'
             f'<animate attributeName="opacity" values="0.15;0.75;0.15" dur="{dur}" begin="{(gx % 5)*0.3:.1f}s" repeatCount="indefinite"/>'
             f"</rect>"
         )
 
-    # 8. Crisp Bitmap Pixel Text + blinking pixel terminal cursor
-    parts.extend(draw_pixel_text("ITHYAASH", 7, 6, p["title"], p["title_shadow"], scale=1))
+    # 8. RPG HUD Text: "PLAYER : ITHYAASH S" + dynamic mood + top-right "783XP" corner tag
+    title_str = "PLAYER : ITHYAASH S"
+    parts.extend(draw_pixel_text(title_str, 10, 10, p["title"], p["title_shadow"], scale=1))
+    cursor_x = 10 + text_pixel_width(title_str, 1) + 3
     parts.append(
-        f'<rect x="56" y="6" width="3" height="7" fill="{p["accent"]}">'
+        f'<rect x="{cursor_x}" y="10" width="3" height="7" fill="{p["accent"]}">'
         f'<animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>'
         f"</rect>"
     )
-    parts.extend(draw_pixel_text("AMRITA CCE", 7, 16, p["sub"], p["title_shadow"], scale=1))
 
-    time_str = f"{now_ist.strftime('%H:%M')} IST {p['label']}"
-    parts.extend(draw_pixel_text(time_str, 7, 24, p["accent"], p["title_shadow"], scale=1))
+    # Dynamic Morning/Afternoon/Dusk/Night mood subtitle
+    parts.extend(draw_pixel_text(p["mood"], 10, 22, p["sub"], p["title_shadow"], scale=1))
 
-    # 9. Bottom Morning (06:00) -> Night (00:00..05:59) 24h Pixel Timeline Bar
-    parts.append(f'<rect x="0" y="33" width="{gw}" height="5" fill="#090d16"/>')
-    bar_x0 = 26
-    bar_w = 108
+    # Top-right Corner XP Badge (dynamically synced with total contributions)
+    xp_str = f"{xp}XP"
+    xp_w = text_pixel_width(xp_str, 1)
+    badge_w = xp_w + 8
+    badge_x = gw - badge_w - 8
+    parts.append(f'<rect x="{badge_x}" y="7" width="{badge_w}" height="11" fill="{p["hud_bg"]}" opacity="0.85"/>')
+    parts.append(f'<rect x="{badge_x}" y="7" width="{badge_w}" height="1" fill="{p["accent"]}" opacity="0.7"/>')
+    parts.append(f'<rect x="{badge_x}" y="17" width="{badge_w}" height="1" fill="{p["accent"]}" opacity="0.7"/>')
+    parts.extend(draw_pixel_text(xp_str, badge_x + 4, 9, p["accent"], p["title_shadow"], scale=1))
+
+    # 9. Bottom Morning -> Night 24h Pixel Timeline Bar + clean "HH:MM IST" timestamp
+    parts.append(f'<rect x="0" y="47" width="{gw}" height="9" fill="#090d16"/>')
+
+    # Pixel Sun on morning end (x=10) & Moon on night end (x=159)
+    parts.append('<rect x="10" y="50" width="3" height="3" fill="#fbbf24"/>')
+    parts.append('<rect x="11" y="51" width="1" height="1" fill="#fef08a"/>')
+
+    bar_x0 = 17
+    bar_w = 138
     for px in range(bar_w):
         hr = (6.0 + (px / bar_w) * 24.0) % 24.0
         if 6 <= hr < 12:
@@ -399,42 +422,50 @@ def generate_svg(now_ist: datetime | None = None) -> str:
             col = "#ec4899"
         else:
             col = "#1e3a8a"
-        parts.append(f'<rect x="{bar_x0 + px}" y="35" width="1" height="1" fill="{col}"/>')
+        parts.append(f'<rect x="{bar_x0 + px}" y="51" width="1" height="1" fill="{col}"/>')
 
     shifted_hr = ((now_ist.hour - 6) % 24) + now_ist.minute / 60.0
     curr_px = bar_x0 + int((shifted_hr / 24.0) * (bar_w - 1))
-    parts.append(f'<rect x="{curr_px - 1}" y="34" width="3" height="3" fill="#ffffff"/>')
+    parts.append(f'<rect x="{curr_px - 1}" y="50" width="3" height="3" fill="#ffffff"/>')
     parts.append(
-        f'<rect x="{curr_px}" y="34" width="1" height="3" fill="{p["accent"]}">'
+        f'<rect x="{curr_px}" y="50" width="1" height="3" fill="{p["accent"]}">'
         f'<animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite"/>'
         f"</rect>"
     )
     for tick_hr in (12, 18, 0):
         t_shifted = (tick_hr - 6) % 24
         tx = bar_x0 + int((t_shifted / 24.0) * (bar_w - 1))
-        parts.append(f'<rect x="{tx}" y="36" width="1" height="1" fill="#94a3b8"/>')
+        parts.append(f'<rect x="{tx}" y="52" width="1" height="1" fill="#94a3b8"/>')
 
-    # Pixel Sun on morning end & Moon on night end
-    parts.append('<rect x="18" y="34" width="3" height="3" fill="#fbbf24"/>')
-    parts.append('<rect x="19" y="35" width="1" height="1" fill="#fef08a"/>')
-    parts.append('<rect x="139" y="34" width="2" height="3" fill="#e2e8f0"/>')
-    parts.append('<rect x="141" y="34" width="1" height="1" fill="#e2e8f0"/>')
-    parts.append('<rect x="141" y="36" width="1" height="1" fill="#e2e8f0"/>')
+    parts.append('<rect x="159" y="50" width="2" height="3" fill="#e2e8f0"/>')
+    parts.append('<rect x="161" y="50" width="1" height="1" fill="#e2e8f0"/>')
+    parts.append('<rect x="161" y="52" width="1" height="1" fill="#e2e8f0"/>')
+
+    # Small timestamp tucked cleanly in the bottom bar (x=175..230, y=48)
+    ts_str = f"{now_ist.strftime('%H:%M')} IST"
+    ts_x = gw - text_pixel_width(ts_str, 1) - 10
+    parts.extend(draw_pixel_text(ts_str, ts_x, 48, "#cbd5e1", None, scale=1))
 
     return (
         f'<svg width="{gw * scale}" height="{gh * scale}" viewBox="0 0 {gw} {gh}" '
         f'shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" '
-        f'role="img" aria-label="Pixel Sky Timeline — {time_str}">\n'
+        f'role="img" aria-label="Player Ithyaash S — {xp_str} — {p["mood"]} ({ts_str})">\n'
         + "\n".join(parts)
         + "\n</svg>\n"
     )
 
 
-def main() -> None:
-    """Write assets/pixel-sky.svg for the current IST time."""
+def write_sky(now_ist: datetime | None = None, xp: int = 783) -> Path:
+    """Write assets/pixel-sky.svg with current IST phase and XP."""
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(generate_svg(), encoding="utf-8")
-    print(f"Wrote {OUT_PATH}")
+    OUT_PATH.write_text(generate_svg(now_ist=now_ist, xp=xp), encoding="utf-8")
+    print(f"Wrote {OUT_PATH} ({xp}XP)")
+    return OUT_PATH
+
+
+def main() -> None:
+    """CLI entry point."""
+    write_sky()
 
 
 if __name__ == "__main__":
