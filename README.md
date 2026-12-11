@@ -146,11 +146,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 ### Contributions &amp; Code Footprint
 
 <!-- STATS:START -->
-> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`794` contributions** · **`448` commits** · **`97` pull requests** · **`42` PR reviews** · **`202` issues** · **`7` stars**
-
-<div align="center">
-  <img alt="Pixel Skyline Contribution Graph" src="./assets/contrib-skyline.svg" width="100%" />
-</div>
+> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`795` contributions** · **`449` commits** · **`97` pull requests** · **`42` PR reviews** · **`202` issues** · **`7` stars**
 
 <details open>
 <summary><strong>Contribution Details by Repository</strong> — commits, PRs &amp; code reviews</summary>
@@ -170,17 +166,13 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 </div>
 <!-- STATS:END -->
 
-<details>
-  <summary><strong>Animated Contribution Snake</strong> — watch the snake eat across the 52-week grid</summary>
-  <br />
-  <div align="center">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake.svg" />
-      <img alt="Animated GitHub Contribution Snake" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake-dark.svg" width="100%" />
-    </picture>
-  </div>
-</details>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake.svg" />
+    <img alt="Animated GitHub Contribution Snake" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake-dark.svg" width="100%" />
+  </picture>
+</div>
 
 ---
 
