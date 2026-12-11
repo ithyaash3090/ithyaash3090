@@ -1,16 +1,16 @@
-name: Update Profile Stats
+name: Update Profile Sky & Stats
 
 on:
   schedule:
-    # Run daily at 00:30 UTC
-    - cron: "30 0 * * *"
+    # Refresh every 2 hours so the pixel-art sky tracks Morning/Day/Dusk/Night (IST)
+    - cron: "0 */2 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  update-stats:
+  update-profile:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -21,20 +21,22 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Update README stats block
+      - name: Refresh pixel-art sky and README stats
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
-        run: python scripts/generate_stats.py
+        run: |
+          python scripts/generate_pixel_sky.py
+          python scripts/generate_stats.py
 
-      - name: Commit README if changed
+      - name: Commit updates if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain README.md)" ]; then
-            git add README.md
-            git commit -m "chore(stats): refresh README activity block"
+          if [ -n "$(git status --porcelain README.md assets/pixel-sky.svg)" ]; then
+            git add README.md assets/pixel-sky.svg
+            git commit -m "chore(profile): refresh pixel sky & live contribution stats"
             git push
           else
-            echo "No stats changes detected."
+            echo "No profile changes detected."
           fi

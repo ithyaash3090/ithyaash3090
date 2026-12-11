@@ -1,4 +1,4 @@
-"""Update live CLI-style GitHub activity and language bars inside README.md."""
+"""Update live Currently Working On, Contribution Breakdown, and Language bars in README.md."""
 
 from __future__ import annotations
 
@@ -7,14 +7,19 @@ import os
 import re
 import subprocess
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "ithyaash3090")
 ROOT = Path(__file__).resolve().parent.parent
 README_PATH = ROOT / "README.md"
 
-START_MARKER = "<!-- STATS:START -->"
-END_MARKER = "<!-- STATS:END -->"
+WORKING_START = "<!-- WORKING:START -->"
+WORKING_END = "<!-- WORKING:END -->"
+STATS_START = "<!-- STATS:START -->"
+STATS_END = "<!-- STATS:END -->"
+
+IST = timezone(timedelta(hours=5, minutes=30))
 
 GRAPHQL_QUERY = """
 query($login: String!) {
@@ -27,11 +32,49 @@ query($login: String!) {
       contributionCalendar {
         totalContributions
       }
+      commitContributionsByRepository(maxRepositories: 6) {
+        repository {
+          nameWithOwner
+          url
+          isPrivate
+        }
+        contributions {
+          totalCount
+        }
+      }
+      pullRequestContributionsByRepository(maxRepositories: 6) {
+        repository {
+          nameWithOwner
+          url
+          isPrivate
+        }
+        contributions {
+          totalCount
+        }
+      }
+      pullRequestReviewContributionsByRepository(maxRepositories: 6) {
+        repository {
+          nameWithOwner
+          url
+          isPrivate
+        }
+        contributions {
+          totalCount
+        }
+      }
     }
-    repositories(first: 50, ownerAffiliations: OWNER, isFork: false) {
-      totalCount
+    repositories(first: 15, ownerAffiliations: OWNER, isFork: false, orderBy: {field: PUSHED_AT, direction: DESC}) {
       nodes {
+        name
+        nameWithOwner
+        url
+        description
+        pushedAt
+        isPrivate
         stargazerCount
+        primaryLanguage {
+          name
+        }
         languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
           edges {
             size
@@ -48,6 +91,13 @@ query($login: String!) {
 
 IGNORED_LANGUAGES = {"Batchfile", "Inno Setup", "Makefile", "Shell"}
 
+REPO_NOTES = {
+    "ithyaash3090/Voice-Authentication": "Windows 11 offline voice logon (v3.0.0 release & docs)",
+    "ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV": "MIMIC-IV ICU deterioration ML & adaptive controller",
+    "ithyaash3090/AI-Based-Fake-Identity-Detector-System": "Offline passport MRZ OCR, ELA forensics & ArcFace matching",
+    "Intel-IoT-Club-2026-2027/intel-iot-club-website": "Next.js 16 club platform, navigation & accessibility QA",
+}
+
 
 def resolve_token() -> str:
     """Resolve a GitHub token from environment or local gh CLI."""
@@ -63,8 +113,8 @@ def resolve_token() -> str:
     return result.stdout.strip()
 
 
-def fetch_github_stats(username: str, token: str) -> dict:
-    """Fetch contribution counts, stars, and language bytes via GraphQL."""
+def fetch_github_data(username: str, token: str) -> dict:
+    """Fetch contribution totals, per-repo breakdowns, recent repos, and languages."""
     payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": username}}).encode("utf-8")
     req = urllib.request.Request(
         "https://api.github.com/graphql",
@@ -85,9 +135,58 @@ def fetch_github_stats(username: str, token: str) -> dict:
     contrib = user["contributionsCollection"]
     repos = user["repositories"]["nodes"]
 
-    total_stars = sum(repo["stargazerCount"] for repo in repos)
+    # Active working repos (exclude the profile repo itself and private repos)
+    active_repos = []
+    for repo in repos:
+        if repo["isPrivate"] or repo["name"].lower() == username.lower():
+            continue
+        pushed_dt = datetime.fromisoformat(repo["pushedAt"].replace("Z", "+00:00")).astimezone(IST)
+        active_repos.append(
+            {
+                "name": repo["name"],
+                "full_name": repo["nameWithOwner"],
+                "url": repo["url"],
+                "lang": (repo["primaryLanguage"] or {}).get("name", "Python"),
+                "pushed": pushed_dt.strftime("%d %b %Y"),
+                "note": repo["description"] or REPO_NOTES.get(repo["nameWithOwner"], "Active development"),
+            }
+        )
+
+    # Aggregate per-repo commits, PRs, and reviews
+    per_repo: dict[str, dict] = {}
+    for key, field in (
+        ("commits", "commitContributionsByRepository"),
+        ("prs", "pullRequestContributionsByRepository"),
+        ("reviews", "pullRequestReviewContributionsByRepository"),
+    ):
+        for entry in contrib[field]:
+            repo_info = entry["repository"]
+            if repo_info["isPrivate"]:
+                continue
+            full = repo_info["nameWithOwner"]
+            if full.lower() == f"{username}/{username}".lower():
+                continue
+            if full not in per_repo:
+                per_repo[full] = {
+                    "name": full,
+                    "url": repo_info["url"],
+                    "commits": 0,
+                    "prs": 0,
+                    "reviews": 0,
+                }
+            per_repo[full][key] = entry["contributions"]["totalCount"]
+
+    repo_breakdown = sorted(
+        per_repo.values(),
+        key=lambda r: (r["commits"] + r["prs"] * 3 + r["reviews"] * 2),
+        reverse=True,
+    )[:5]
+
+    total_stars = sum(repo["stargazerCount"] for repo in repos if not repo["isPrivate"])
     lang_totals: dict[str, int] = {}
     for repo in repos:
+        if repo["isPrivate"]:
+            continue
         for edge in repo["languages"]["edges"]:
             name = edge["node"]["name"]
             if name in IGNORED_LANGUAGES:
@@ -101,10 +200,7 @@ def fetch_github_stats(username: str, token: str) -> dict:
         top_langs.append(("Other", other_bytes))
 
     total_bytes = sum(size for _, size in top_langs) or 1
-    languages = [
-        {"name": name, "pct": (size / total_bytes) * 100.0}
-        for name, size in top_langs
-    ]
+    languages = [{"name": name, "pct": (size / total_bytes) * 100.0} for name, size in top_langs]
 
     return {
         "total_contributions": contrib["contributionCalendar"]["totalContributions"],
@@ -113,7 +209,8 @@ def fetch_github_stats(username: str, token: str) -> dict:
         "reviews": contrib["totalPullRequestReviewContributions"],
         "issues": contrib["totalIssueContributions"],
         "stars": total_stars,
-        "repos": user["repositories"]["totalCount"],
+        "active_repos": active_repos[:3],
+        "repo_breakdown": repo_breakdown,
         "languages": languages,
     }
 
@@ -125,49 +222,70 @@ def make_bar(pct: float, width: int = 24) -> str:
     return ("█" * filled) + ("░" * (width - filled))
 
 
-def render_markdown_block(stats: dict) -> str:
-    """Render a clean CLI-style text telemetry block for README.md."""
-    lang_lines = []
-    for lang in stats["languages"]:
+def render_working_block(data: dict) -> str:
+    """Render the Currently Working On repositories section."""
+    rows = [
+        "| Repository | Focus | Stack | Last Active |",
+        "| :--- | :--- | :--- | :--- |",
+    ]
+    for repo in data["active_repos"]:
+        rows.append(
+            f"| [`{repo['name']}`]({repo['url']}) | {repo['note']} | `{repo['lang']}` | `{repo['pushed']}` |"
+        )
+    return "\n".join(rows)
+
+
+def render_stats_block(data: dict) -> str:
+    """Render highlighted contributions summary, per-repo table, and language bars."""
+    summary = (
+        f"> [!TIP]\n"
+        f"> **12-Month Contribution Highlights:** **`{data['total_contributions']:,}` total contributions** · "
+        f"**`{data['commits']:,}` commits** · **`{data['prs']:,}` pull requests** · "
+        f"**`{data['reviews']:,}` PR reviews** · **`{data['issues']:,}` issues** · "
+        f"**`{data['stars']:,}` stars**\n"
+    )
+
+    repo_table = [
+        "<details open>",
+        "<summary><strong>Contribution Details by Repository</strong> — commits, PRs &amp; code reviews</summary>",
+        "",
+        "| Repository | Commits | Pull Requests | PR Reviews | Role / Area |",
+        "| :--- | :---: | :---: | :---: | :--- |",
+    ]
+    for r in data["repo_breakdown"]:
+        short = r["name"] if r["name"].startswith("Intel-") else r["name"].split("/", 1)[1]
+        note = REPO_NOTES.get(r["name"], "ML / hackathon collaboration")
+        repo_table.append(
+            f"| [`{short}`]({r['url']}) | `{r['commits']}` | `{r['prs']}` | `{r['reviews']}` | {note} |"
+        )
+    repo_table.extend(["", "</details>"])
+
+    lang_lines = ["```text"]
+    for lang in data["languages"]:
         bar = make_bar(lang["pct"], width=24)
         lang_lines.append(f"{lang['name']:<12} {bar}  {lang['pct']:5.1f}%")
+    lang_lines.append("```")
 
-    lines = [
-        "```text",
-        f"contributions (12m) : {stats['total_contributions']:,}   "
-        f"commits : {stats['commits']:,}   "
-        f"PRs : {stats['prs']:,}   "
-        f"reviews : {stats['reviews']:,}   "
-        f"issues : {stats['issues']:,}   "
-        f"stars : {stats['stars']:,}",
-        "",
-        *lang_lines,
-        "```",
-    ]
-    return "\n".join(lines)
+    return "\n".join([summary, *repo_table, "", *lang_lines])
 
 
-def update_readme(block: str) -> None:
-    """Replace content between STATS markers in README.md."""
-    content = README_PATH.read_text(encoding="utf-8")
-    pattern = re.compile(
-        rf"{re.escape(START_MARKER)}.*?{re.escape(END_MARKER)}",
-        re.DOTALL,
-    )
-    replacement = f"{START_MARKER}\n{block}\n{END_MARKER}"
+def replace_section(content: str, start: str, end: str, body: str) -> str:
+    """Replace text between HTML comment markers."""
+    pattern = re.compile(rf"{re.escape(start)}.*?{re.escape(end)}", re.DOTALL)
     if not pattern.search(content):
-        raise ValueError("Missing STATS markers in README.md")
-    updated = pattern.sub(replacement, content, count=1)
-    README_PATH.write_text(updated, encoding="utf-8")
+        raise ValueError(f"Missing markers {start} / {end} in README.md")
+    return pattern.sub(f"{start}\n{body}\n{end}", content, count=1)
 
 
 def main() -> None:
-    """Fetch live stats and update README.md."""
+    """Fetch live GitHub metrics and update README.md."""
     token = resolve_token()
-    stats = fetch_github_stats(USERNAME, token)
-    block = render_markdown_block(stats)
-    update_readme(block)
-    print("Updated README.md stats block.")
+    data = fetch_github_data(USERNAME, token)
+    content = README_PATH.read_text(encoding="utf-8")
+    content = replace_section(content, WORKING_START, WORKING_END, render_working_block(data))
+    content = replace_section(content, STATS_START, STATS_END, render_stats_block(data))
+    README_PATH.write_text(content, encoding="utf-8")
+    print("Updated WORKING and STATS blocks in README.md.")
 
 
 if __name__ == "__main__":
