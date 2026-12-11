@@ -46,26 +46,28 @@ query($login: String!) {
 
 THEMES = {
     "dark": {
-        "bg": "#0d1117",
-        "card_bg": "#161b22",
-        "border": "#30363d",
-        "title": "#f0f6fc",
-        "text": "#e6edf3",
-        "muted": "#8b949e",
-        "accent": "#34d399",
+        "bg": "#10161e",
+        "card_bg": "#161e29",
+        "border": "#232c38",
+        "crosshair": "#475569",
+        "title": "#f8fafc",
+        "text": "#cbd5e1",
+        "muted": "#7c8b9e",
+        "accent": "#10b981",
         "accent_alt": "#38bdf8",
-        "bar_bg": "#21262d",
+        "bar_bg": "#1a2330",
     },
     "light": {
         "bg": "#ffffff",
-        "card_bg": "#f6f8fa",
-        "border": "#d0d7de",
+        "card_bg": "#f1f5f9",
+        "border": "#dbe2ea",
+        "crosshair": "#94a3b8",
         "title": "#0f172a",
-        "text": "#1f2328",
-        "muted": "#656d76",
+        "text": "#334155",
+        "muted": "#64748b",
         "accent": "#059669",
         "accent_alt": "#0284c7",
-        "bar_bg": "#eaeef2",
+        "bar_bg": "#e2e8f0",
     },
 }
 
@@ -208,16 +210,16 @@ def render_svg(stats: dict, theme_name: str) -> str:
 
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <!-- Left Card: GitHub Activity -->
-    <rect x="1" y="1" width="438" height="194" rx="14" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
-    <text x="32" y="36" fill="{t["accent"]}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2">GITHUB ACTIVITY (12M)</text>
+    <rect x="0.75" y="0.75" width="438.5" height="194.5" rx="10" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
+    <text x="32" y="36" fill="{t["accent"]}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2">01 // GITHUB ACTIVITY (12M)</text>
     <text x="32" y="72" fill="{t["title"]}" font-size="28" font-weight="800">{stats["total_contributions"]:,}</text>
-    <text x="406" y="70" fill="{t["muted"]}" font-size="12.5" font-weight="500" text-anchor="end">total contributions</text>
+    <text x="406" y="70" fill="{t["muted"]}" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="500" text-anchor="end">TOTAL CONTRIBUTIONS</text>
     <line x1="32" y1="84" x2="406" y2="84" stroke="{t["border"]}" stroke-width="1"/>
     {''.join(metric_svg_parts)}
 
     <!-- Right Card: Language Breakdown -->
-    <rect x="452" y="1" width="447" height="194" rx="14" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
-    <text x="482" y="36" fill="{t["accent_alt"]}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2">OWNED REPO LANGUAGES</text>
+    <rect x="452.75" y="0.75" width="446.5" height="194.5" rx="10" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
+    <text x="482" y="36" fill="{t["accent_alt"]}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2">02 // REPOSITORY FOOTPRINT</text>
     <text x="482" y="60" fill="{t["muted"]}" font-size="12.5" font-weight="500">Code distribution across primary repositories</text>
     <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="{t["bar_bg"]}"/>
     <g clip-path="url(#langBarClip)">
