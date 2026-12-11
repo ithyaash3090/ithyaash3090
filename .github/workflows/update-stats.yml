@@ -4,6 +4,11 @@ on:
   schedule:
     # Refresh every 2 hours so the pixel-art sky tracks Morning/Day/Dusk/Night (IST)
     - cron: "0 */2 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "projects.json"
   workflow_dispatch:
 
 permissions:
@@ -21,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh pixel-art sky and README stats
+      - name: Refresh pixel-art sky, project tiles, and stats
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
@@ -35,7 +40,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -n "$(git status --porcelain README.md assets/pixel-sky.svg)" ]; then
             git add README.md assets/pixel-sky.svg
-            git commit -m "chore(profile): refresh pixel sky & live contribution stats"
+            git commit -m "chore(profile): refresh pixel sky, tiles & contribution stats"
             git push
           else
             echo "No profile changes detected."

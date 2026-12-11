@@ -14,6 +14,10 @@ USERNAME = os.environ.get("GITHUB_USERNAME", "ithyaash3090")
 ROOT = Path(__file__).resolve().parent.parent
 README_PATH = ROOT / "README.md"
 
+PROJECTS_PATH = ROOT / "projects.json"
+
+PROJECTS_START = "<!-- PROJECTS:START -->"
+PROJECTS_END = "<!-- PROJECTS:END -->"
 WORKING_START = "<!-- WORKING:START -->"
 WORKING_END = "<!-- WORKING:END -->"
 STATS_START = "<!-- STATS:START -->"
@@ -274,7 +278,50 @@ def replace_section(content: str, start: str, end: str, body: str) -> str:
     pattern = re.compile(rf"{re.escape(start)}.*?{re.escape(end)}", re.DOTALL)
     if not pattern.search(content):
         raise ValueError(f"Missing markers {start} / {end} in README.md")
-    return pattern.sub(f"{start}\n{body}\n{end}", content, count=1)
+    return pattern.sub(lambda _: f"{start}\n{body}\n{end}", content, count=1)
+
+
+def render_projects_block() -> str:
+    """Render glossy, image-free interactive project tiles from projects.json."""
+    projects = json.loads(PROJECTS_PATH.read_text(encoding="utf-8"))
+    if not projects:
+        return "_No featured repositories configured in `projects.json`._"
+
+    lines = ["<table>"]
+    for idx in range(0, len(projects), 2):
+        lines.append("  <tr>")
+        pair = projects[idx : idx + 2]
+        colspan = ' colspan="2"' if len(pair) == 1 else ""
+        width_attr = ' width="50%"' if len(pair) == 2 else ""
+        for p in pair:
+            repo_url = f"https://github.com/{p['repo']}"
+            badge = p["badge"].replace("&", r"\&")
+            status = p["status"].replace("&", r"\&")
+            bullets = "\n".join(f"          <li>{item}</li>" for item in p.get("details", []))
+            lines.extend(
+                [
+                    f'    <td{width_attr}{colspan} valign="top">',
+                    f"      $\\color{{#ffffff}}\\colorbox{{{p['color']}}}{{\\textsf{{\\textbf{{ {badge} }}}}}}$ &nbsp; $\\color{{{p['accent']}}}\\textsf{{\\textbf{{{status}}}}}$",
+                    "      <br /><br />",
+                    f'      <a href="{repo_url}"><strong>{p["title"]}</strong></a>',
+                    "      &nbsp;",
+                    f'      <a href="{p["action_url"]}"><kbd>{p["action_label"]}</kbd></a>',
+                    "      <br />",
+                    f'      {p["summary"]}',
+                    "      <br /><br />",
+                    "      <details>",
+                    f'        <summary>{p.get("details_title", "Inspect details")}</summary>',
+                    "        <br />",
+                    "        <ul>",
+                    bullets,
+                    "        </ul>",
+                    "      </details>",
+                    "    </td>",
+                ]
+            )
+        lines.append("  </tr>")
+    lines.append("</table>")
+    return "\n".join(lines)
 
 
 def main() -> None:
@@ -282,10 +329,12 @@ def main() -> None:
     token = resolve_token()
     data = fetch_github_data(USERNAME, token)
     content = README_PATH.read_text(encoding="utf-8")
+    if PROJECTS_START in content and PROJECTS_END in content:
+        content = replace_section(content, PROJECTS_START, PROJECTS_END, render_projects_block())
     content = replace_section(content, WORKING_START, WORKING_END, render_working_block(data))
     content = replace_section(content, STATS_START, STATS_END, render_stats_block(data))
     README_PATH.write_text(content, encoding="utf-8")
-    print("Updated WORKING and STATS blocks in README.md.")
+    print("Updated PROJECTS, WORKING, and STATS blocks in README.md.")
 
 
 if __name__ == "__main__":

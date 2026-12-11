@@ -27,8 +27,9 @@ I build local-first AI software meant to run on real machines without cloud roun
 
 ### Interactive Project Tiles
 
-Click any tile's drawer to expand its architecture, benchmarks, or endpoints inline.
+Click any tile's drawer to expand its architecture, benchmarks, or endpoints inline. Edit [`projects.json`](./projects.json) anytime to add, remove, or reorder displayed repos.
 
+<!-- PROJECTS:START -->
 <table>
   <tr>
     <td width="50%" valign="top">
@@ -115,6 +116,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
     </td>
   </tr>
 </table>
+<!-- PROJECTS:END -->
 
 ---
 
@@ -134,7 +136,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 
 <!-- STATS:START -->
 > [!TIP]
-> **12-Month Contribution Highlights:** **`784` total contributions** · **`440` commits** · **`95` pull requests** · **`42` PR reviews** · **`202` issues** · **`7` stars**
+> **12-Month Contribution Highlights:** **`785` total contributions** · **`441` commits** · **`95` pull requests** · **`42` PR reviews** · **`202` issues** · **`7` stars**
 
 <details open>
 <summary><strong>Contribution Details by Repository</strong> — commits, PRs &amp; code reviews</summary>
@@ -150,14 +152,22 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 </details>
 
 ```text
-Python       ████████████████████░░░░   84.3%
+Python       ████████████████████░░░░   84.4%
 C#           █░░░░░░░░░░░░░░░░░░░░░░░    5.6%
 C++          █░░░░░░░░░░░░░░░░░░░░░░░    4.1%
-JavaScript   █░░░░░░░░░░░░░░░░░░░░░░░    2.6%
+JavaScript   █░░░░░░░░░░░░░░░░░░░░░░░    2.5%
 HTML         ░░░░░░░░░░░░░░░░░░░░░░░░    1.7%
 Other        ░░░░░░░░░░░░░░░░░░░░░░░░    1.7%
 ```
 <!-- STATS:END -->
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake.svg" />
+    <img alt="Animated GitHub Contribution Snake" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/output/github-contribution-grid-snake-dark.svg" width="100%" />
+  </picture>
+</div>
 
 ---
 

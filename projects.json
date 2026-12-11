@@ -1,0 +1,74 @@
+[
+  {
+    "repo": "ithyaash3090/Voice-Authentication",
+    "title": "Voice-Authentication",
+    "badge": "01 · BIOMETRICS",
+    "status": "● v3.0.0 LIVE",
+    "color": "#059669",
+    "accent": "#10b981",
+    "action_label": "Website ↗",
+    "action_url": "https://ithyaash3090.github.io/Voice-Authentication/",
+    "summary": "Offline Windows 11 (<code>Win + L</code>) voice logon running entirely on local CPU.",
+    "details_title": "Inspect pipeline &amp; modules",
+    "details": [
+      "<strong>Wake / phrase:</strong> Offline Vosk passphrase spotting",
+      "<strong>Speaker ID:</strong> ECAPA-TDNN ONNX embeddings",
+      "<strong>Liveness:</strong> Spectral anti-spoofing validation",
+      "<strong>Stack:</strong> <code>Python</code> · <code>C#</code> · <code>C++</code> · <code>Inno Setup</code>"
+    ]
+  },
+  {
+    "repo": "ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV",
+    "title": "MIMIC-IV Adaptive Ventilator",
+    "badge": "02 · CLINICAL ML",
+    "status": "● 0.9376 AUROC",
+    "color": "#0284c7",
+    "accent": "#38bdf8",
+    "action_label": "Repo ↗",
+    "action_url": "https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV",
+    "summary": "ICU deterioration forecasting coupled with a bounded adaptive ventilation controller.",
+    "details_title": "Inspect clinical benchmarks",
+    "details": [
+      "<strong>Cohort:</strong> 10,099 hourly records across 139 ICU stays (100 patients)",
+      "<strong>Validation:</strong> Strict patient-grouped <code>GroupKFold (k=5)</code>",
+      "<strong>XGBoost:</strong> <code>0.9376 ± 0.0227</code> AUROC · <code>96.47%</code> specificity",
+      "<strong>Lead time:</strong> <code>3.83h</code> average early warning"
+    ]
+  },
+  {
+    "repo": "ithyaash3090/AI-Based-Fake-Identity-Detector-System",
+    "title": "Fake Identity &amp; Passport Detector",
+    "badge": "03 · VISION / OCR",
+    "status": "● 4 STARS",
+    "color": "#d97706",
+    "accent": "#fbbf24",
+    "action_label": "Repo ↗",
+    "action_url": "https://github.com/ithyaash3090/AI-Based-Fake-Identity-Detector-System",
+    "summary": "Local passport MRZ &amp; national ID verification with tampering checks and ArcFace matching.",
+    "details_title": "Inspect verification endpoints",
+    "details": [
+      "<strong>MRZ API:</strong> <code>POST /api/v1/verify-mrz</code> (Tesseract + ICAO 9303 Mod-10)",
+      "<strong>Non-MRZ:</strong> <code>POST /api/v1/verify-non-mrz</code> (IDs, licenses, visas)",
+      "<strong>Forensics:</strong> Laplacian sharpness + Error Level Analysis (ELA)",
+      "<strong>Face match:</strong> DeepFace ArcFace 1:1 via <code>FastAPI</code> + <code>Streamlit</code>"
+    ]
+  },
+  {
+    "repo": "Intel-IoT-Club-2026-2027/intel-iot-club-website",
+    "title": "Intel IoT Club Website",
+    "badge": "04 · WEB / CLUB",
+    "status": "● NEXT.JS 16",
+    "color": "#7c3aed",
+    "accent": "#a78bfa",
+    "action_label": "Repo ↗",
+    "action_url": "https://github.com/Intel-IoT-Club-2026-2027/intel-iot-club-website",
+    "summary": "Amrita Intel IoT Club web platform engineered with E2E and accessibility gates.",
+    "details_title": "Inspect frontend stack &amp; QA",
+    "details": [
+      "<strong>Stack:</strong> Next.js 16 App Router, React 19, TypeScript 5, Tailwind v4",
+      "<strong>UI / Motion:</strong> Framer Motion, shadcn, Lucide",
+      "<strong>QA gates:</strong> Playwright E2E, <code>@axe-core/playwright</code> a11y, bundle budgets",
+      "<strong>Recent PRs:</strong> Team links, navigation, section order &amp; contact flow"
+    ]
+  }
+]
