@@ -15,8 +15,7 @@ building : offline biometrics, ICU clinical ML & web engineering
 
 I build local-first AI software meant to run on real machines without cloud round-trips—from Windows 11 lock-screen voice authentication to ICU clinical forecasting on MIMIC-IV and offline document forensics.
 
-> [!IMPORTANT]
-> **Featured Live Website — [VoiceAuth v3.0.0 Portal ↗](https://ithyaash3090.github.io/Voice-Authentication/)**
+> $\color{#38bdf8}\textsf{\textbf{★ FEATURED LIVE WEBSITE}}$ — **[VoiceAuth v3.0.0 Portal ↗](https://ithyaash3090.github.io/Voice-Authentication/)**
 >
 > Interactive product site with live lock-screen preview, dark/light toggle, Windows 11 x64 CPU installer (`VoiceAuth-Setup.exe`), and microphone calibration docs:
 > <a href="https://ithyaash3090.github.io/Voice-Authentication/"><kbd>&nbsp;Open Live Website ↗&nbsp;</kbd></a>&nbsp;
@@ -33,7 +32,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 <table>
   <tr>
     <td width="50%" valign="top">
-      $\color{#ffffff}\colorbox{#059669}{\textsf{\textbf{ 01 · BIOMETRICS }}}$ &nbsp; $\color{#10b981}\textsf{\textbf{● v3.0.0 LIVE}}$
+      $\color{#10b981}\textsf{\textbf{◆ 01 · BIOMETRICS}}$ &nbsp;·&nbsp; $\color{#10b981}\textsf{● v3.0.0 LIVE}$
       <br /><br />
       <a href="https://github.com/ithyaash3090/Voice-Authentication"><strong>Voice-Authentication</strong></a>
       &nbsp;
@@ -53,7 +52,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
       </details>
     </td>
     <td width="50%" valign="top">
-      $\color{#ffffff}\colorbox{#0284c7}{\textsf{\textbf{ 02 · CLINICAL ML }}}$ &nbsp; $\color{#38bdf8}\textsf{\textbf{● 0.9376 AUROC}}$
+      $\color{#38bdf8}\textsf{\textbf{◆ 02 · CLINICAL ML}}$ &nbsp;·&nbsp; $\color{#38bdf8}\textsf{● 0.9376 AUROC}$
       <br /><br />
       <a href="https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV"><strong>MIMIC-IV Adaptive Ventilator</strong></a>
       &nbsp;
@@ -75,7 +74,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
   </tr>
   <tr>
     <td width="50%" valign="top">
-      $\color{#ffffff}\colorbox{#d97706}{\textsf{\textbf{ 03 · VISION / OCR }}}$ &nbsp; $\color{#fbbf24}\textsf{\textbf{● 4 STARS}}$
+      $\color{#fbbf24}\textsf{\textbf{◆ 03 · VISION / OCR}}$ &nbsp;·&nbsp; $\color{#fbbf24}\textsf{● 4 STARS}$
       <br /><br />
       <a href="https://github.com/ithyaash3090/AI-Based-Fake-Identity-Detector-System"><strong>Fake Identity &amp; Passport Detector</strong></a>
       &nbsp;
@@ -95,7 +94,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
       </details>
     </td>
     <td width="50%" valign="top">
-      $\color{#ffffff}\colorbox{#7c3aed}{\textsf{\textbf{ 04 · WEB / CLUB }}}$ &nbsp; $\color{#a78bfa}\textsf{\textbf{● NEXT.JS 16}}$
+      $\color{#a78bfa}\textsf{\textbf{◆ 04 · WEB / CLUB}}$ &nbsp;·&nbsp; $\color{#a78bfa}\textsf{● NEXT.JS 16}$
       <br /><br />
       <a href="https://github.com/Intel-IoT-Club-2026-2027/intel-iot-club-website"><strong>Intel IoT Club Website</strong></a>
       &nbsp;
@@ -125,9 +124,9 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 <!-- WORKING:START -->
 | Repository | Focus | Stack | Last Active |
 | :--- | :--- | :--- | :--- |
+| [`Voice-Authentication`](https://github.com/ithyaash3090/Voice-Authentication) | Windows 11 offline voice logon (v3.0.0 release & docs) | `Python` | `11 Dec 2026` |
 | [`AI-Based-Fake-Identity-Detector-System`](https://github.com/ithyaash3090/AI-Based-Fake-Identity-Detector-System) | Offline Passport Verification & ArcFace Biometric Matching Engine | `Python` | `11 Dec 2026` |
 | [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | MIMIC-IV ICU deterioration ML & adaptive controller | `Python` | `11 Dec 2026` |
-| [`Voice-Authentication`](https://github.com/ithyaash3090/Voice-Authentication) | Windows 11 offline voice logon (v3.0.0 release & docs) | `Python` | `11 Dec 2026` |
 <!-- WORKING:END -->
 
 ---
@@ -143,7 +142,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 
 | Repository | Commits | Pull Requests | PR Reviews | Role / Area |
 | :--- | :---: | :---: | :---: | :--- |
-| [`Voice-Authentication`](https://github.com/ithyaash3090/Voice-Authentication) | `202` | `48` | `3` | Windows 11 offline voice logon (v3.0.0 release & docs) |
+| [`Voice-Authentication`](https://github.com/ithyaash3090/Voice-Authentication) | `203` | `49` | `3` | Windows 11 offline voice logon (v3.0.0 release & docs) |
 | [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | `154` | `25` | `35` | MIMIC-IV ICU deterioration ML & adaptive controller |
 | [`Intel-IoT-Club-2026-2027/intel-iot-club-website`](https://github.com/Intel-IoT-Club-2026-2027/intel-iot-club-website) | `51` | `16` | `0` | Next.js 16 club platform, navigation & accessibility QA |
 | [`AI-Based-Fake-Identity-Detector-System`](https://github.com/ithyaash3090/AI-Based-Fake-Identity-Detector-System) | `22` | `4` | `4` | Offline passport MRZ OCR, ELA forensics & ArcFace matching |

@@ -242,8 +242,8 @@ def render_working_block(data: dict) -> str:
 def render_stats_block(data: dict) -> str:
     """Render highlighted contributions summary, per-repo table, and language bars."""
     summary = (
-        f"> [!TIP]\n"
-        f"> **12-Month Contribution Highlights:** **`{data['total_contributions']:,}` total contributions** · "
+        f"> $\\color{{#34d399}}\\textsf{{\\textbf{{★ 12-MONTH HIGHLIGHTS}}}}$ — "
+        f"**`{data['total_contributions']:,}` contributions** · "
         f"**`{data['commits']:,}` commits** · **`{data['prs']:,}` pull requests** · "
         f"**`{data['reviews']:,}` PR reviews** · **`{data['issues']:,}` issues** · "
         f"**`{data['stars']:,}` stars**\n"
@@ -301,7 +301,7 @@ def render_projects_block() -> str:
             lines.extend(
                 [
                     f'    <td{width_attr}{colspan} valign="top">',
-                    f"      $\\color{{#ffffff}}\\colorbox{{{p['color']}}}{{\\textsf{{\\textbf{{ {badge} }}}}}}$ &nbsp; $\\color{{{p['accent']}}}\\textsf{{\\textbf{{{status}}}}}$",
+                    f"      $\\color{{{p['accent']}}}\\textsf{{\\textbf{{◆ {badge}}}}}$ &nbsp;·&nbsp; $\\color{{{p['accent']}}}\\textsf{{{status}}}$",
                     "      <br /><br />",
                     f'      <a href="{repo_url}"><strong>{p["title"]}</strong></a>',
                     "      &nbsp;",
