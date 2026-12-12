@@ -406,15 +406,15 @@ def generate_svg(now_ist: datetime | None = None, xp: int = 783) -> str:
     parts.append(f'<rect x="{badge_x}" y="17" width="{badge_w}" height="1" fill="{p["accent"]}" opacity="0.7"/>')
     parts.extend(draw_pixel_text(xp_str, badge_x + 4, 9, p["accent"], p["title_shadow"], scale=1))
 
-    # 9. Bottom Morning -> Night 24h Pixel Timeline Bar + clean "HH:MM IST" timestamp
+    # 9. Bottom Morning -> Night 24h Pixel Timeline Bar + phase & UTC+05:30 tag
     parts.append(f'<rect x="0" y="47" width="{gw}" height="9" fill="#090d16"/>')
 
-    # Pixel Sun on morning end (x=10) & Moon on night end (x=159)
+    # Pixel Sun on morning end (x=10) & Moon on night end (x=125)
     parts.append('<rect x="10" y="50" width="3" height="3" fill="#fbbf24"/>')
     parts.append('<rect x="11" y="51" width="1" height="1" fill="#fef08a"/>')
 
     bar_x0 = 17
-    bar_w = 138
+    bar_w = 104
     for px in range(bar_w):
         hr = (6.0 + (px / bar_w) * 24.0) % 24.0
         if 6 <= hr < 12:
@@ -440,13 +440,18 @@ def generate_svg(now_ist: datetime | None = None, xp: int = 783) -> str:
         tx = bar_x0 + int((t_shifted / 24.0) * (bar_w - 1))
         parts.append(f'<rect x="{tx}" y="52" width="1" height="1" fill="#94a3b8"/>')
 
-    parts.append('<rect x="159" y="50" width="2" height="3" fill="#e2e8f0"/>')
-    parts.append('<rect x="161" y="50" width="1" height="1" fill="#e2e8f0"/>')
-    parts.append('<rect x="161" y="52" width="1" height="1" fill="#e2e8f0"/>')
+    parts.append('<rect x="125" y="50" width="2" height="3" fill="#e2e8f0"/>')
+    parts.append('<rect x="127" y="50" width="1" height="1" fill="#e2e8f0"/>')
+    parts.append('<rect x="127" y="52" width="1" height="1" fill="#e2e8f0"/>')
 
-    # Small timestamp tucked cleanly in the bottom bar (x=175..230, y=48)
-    ts_str = f"{now_ist.strftime('%H:%M')} IST"
-    ts_x = gw - text_pixel_width(ts_str, 1) - 10
+    phase_labels = {
+        "morning": "AM",
+        "afternoon": "DAY",
+        "evening": "DUSK",
+        "night": "NIGHT",
+    }
+    ts_str = f"{phase_labels[phase_key]} UTC+05:30"
+    ts_x = gw - text_pixel_width(ts_str, 1) - 8
     parts.extend(draw_pixel_text(ts_str, ts_x, 48, "#cbd5e1", None, scale=1))
 
     return (

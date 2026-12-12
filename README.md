@@ -1,6 +1,6 @@
 <!-- SKY:START -->
 <div align="center">
-  <img alt="8-bit Pixel Sky Timeline — Morning to Night (IST)" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/pixel-sky.svg?v=1797089943" width="100%" />
+  <img alt="8-bit Pixel Sky Timeline — Morning to Night (IST)" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/pixel-sky.svg?v=1797090137" width="100%" />
 </div>
 <!-- SKY:END -->
 
@@ -21,12 +21,12 @@ motto       : ship real local-first software, not notebook-only demos
 I build local-first AI systems designed to run reliably on everyday hardware—from Windows 11 lock-screen voice authentication (`v3.0.1`) and offline passport forensics to clinical deterioration forecasting on MIMIC-IV. Beyond solo builds, I actively collaborate on open-source club platforms ([Intel IoT Club](https://github.com/Intel-IoT-Club-2026-2027/intel-iot-club-website)), review team PRs, and ship prototypes at AI/ML hackathons.
 
 <!-- SPOTLIGHT:START -->
-> $\color{#38bdf8}\textsf{\textbf{★ FEATURED LIVE WEBSITE}}$ — **[VoiceAuth v3.0.1 Portal ↗](https://ithyaash3090.github.io/Voice-Authentication/)**
+> $\color{#38bdf8}\textsf{\textbf{★ FEATURED LIVE WEBSITE}}$ — **[VoiceAuth v3.0.2 Portal ↗](https://ithyaash3090.github.io/Voice-Authentication/)**
 >
 > Interactive product site with live lock-screen preview, dark/light toggle, Windows 11 x64 CPU installer (`VoiceAuth-Setup.exe`), and microphone calibration docs:
 > <a href="https://ithyaash3090.github.io/Voice-Authentication/"><kbd>&nbsp;Open Live Website ↗&nbsp;</kbd></a>&nbsp;
 > <a href="https://ithyaash3090.github.io/Voice-Authentication/guide.html"><kbd>&nbsp;Mic &amp; Setup Guide ↗&nbsp;</kbd></a>&nbsp;
-> <a href="https://github.com/ithyaash3090/Voice-Authentication/releases/latest"><kbd>&nbsp;Download v3.0.1 ↗&nbsp;</kbd></a>
+> <a href="https://github.com/ithyaash3090/Voice-Authentication/releases/latest"><kbd>&nbsp;Download v3.0.2 ↗&nbsp;</kbd></a>
 <!-- SPOTLIGHT:END -->
 
 ---
@@ -39,7 +39,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 <table>
   <tr>
     <td width="50%" valign="top">
-      $\color{#10b981}\textsf{\textbf{◆ 01 · BIOMETRICS}}$ &nbsp;·&nbsp; $\color{#10b981}\textsf{● v3.0.1 LIVE}$
+      $\color{#10b981}\textsf{\textbf{◆ 01 · BIOMETRICS}}$ &nbsp;·&nbsp; $\color{#10b981}\textsf{● v3.0.2 LIVE}$
       <br /><br />
       <a href="https://github.com/ithyaash3090/Voice-Authentication"><strong>Voice-Authentication</strong></a>
       &nbsp;
@@ -153,14 +153,14 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 ### Contributions &amp; Code Footprint
 
 <!-- STATS:START -->
-> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`815` contributions** · **`456` commits** · **`101` pull requests** · **`43` PR reviews** · **`210` issues** · **`12` stars**
+> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`817` contributions** · **`458` commits** · **`101` pull requests** · **`43` PR reviews** · **`210` issues** · **`12` stars**
 
 <details open>
 <summary><strong>Contribution Details by Repository</strong> — commits, PRs &amp; code reviews</summary>
 
 | Repository | Commits | Pull Requests | PR Reviews | Role / Area |
 | :--- | :---: | :---: | :---: | :--- |
-| [`Voice-Authentication`](https://github.com/ithyaash3090/Voice-Authentication) | `207` | `54` | `4` | Windows 11 offline voice logon (v3.0.1 release & docs) |
+| [`Voice-Authentication`](https://github.com/ithyaash3090/Voice-Authentication) | `208` | `54` | `4` | Windows 11 offline voice logon (v3.0.2 release & docs) |
 | [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | `154` | `25` | `35` | MIMIC-IV ICU deterioration ML & adaptive controller |
 | [`Intel-IoT-Club-2026-2027/intel-iot-club-website`](https://github.com/Intel-IoT-Club-2026-2027/intel-iot-club-website) | `51` | `16` | `0` | Next.js 16 club platform, navigation & accessibility QA |
 | [`AI-Based-Fake-Identity-Detector-System`](https://github.com/ithyaash3090/AI-Based-Fake-Identity-Detector-System) | `22` | `4` | `4` | Offline passport MRZ OCR, ELA forensics & ArcFace matching |
@@ -169,7 +169,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 </details>
 
 <div align="center">
-  <img alt="Code Footprint — Language Breakdown" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/lang-bar.svg?v=1797089943" width="100%" />
+  <img alt="Code Footprint — Language Breakdown" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/lang-bar.svg?v=1797090137" width="100%" />
 </div>
 <!-- STATS:END -->
 
