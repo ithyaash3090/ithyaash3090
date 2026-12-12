@@ -19,6 +19,8 @@ LANG_BAR_PATH = ROOT / "assets" / "lang-bar.svg"
 
 PROJECTS_PATH = ROOT / "projects.json"
 
+SKY_START = "<!-- SKY:START -->"
+SKY_END = "<!-- SKY:END -->"
 SPOTLIGHT_START = "<!-- SPOTLIGHT:START -->"
 SPOTLIGHT_END = "<!-- SPOTLIGHT:END -->"
 PROJECTS_START = "<!-- PROJECTS:START -->"
@@ -336,7 +338,7 @@ def write_lang_bar_svg(languages: list[dict]) -> None:
     print(f"Wrote {LANG_BAR_PATH}")
 
 
-def render_stats_block(data: dict) -> str:
+def render_stats_block(data: dict, cache_ver: int) -> str:
     """Render highlighted contributions summary, per-repo table, and pixel language bar."""
     summary = (
         f"> $\\color{{#34d399}}\\textsf{{\\textbf{{★ 12-MONTH HIGHLIGHTS}}}}$ — "
@@ -367,11 +369,20 @@ def render_stats_block(data: dict) -> str:
 
     lang_img = (
         '<div align="center">\n'
-        '  <img alt="Code Footprint — Language Breakdown" src="./assets/lang-bar.svg" width="100%" />\n'
+        f'  <img alt="Code Footprint — Language Breakdown" src="https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/main/assets/lang-bar.svg?v={cache_ver}" width="100%" />\n'
         "</div>"
     )
 
     return "\n".join([summary, *repo_table, "", lang_img])
+
+
+def render_sky_block(cache_ver: int) -> str:
+    """Render the pixel-sky header with cache-busting version query."""
+    return (
+        '<div align="center">\n'
+        f'  <img alt="8-bit Pixel Sky Timeline — Morning to Night (IST)" src="https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/main/assets/pixel-sky.svg?v={cache_ver}" width="100%" />\n'
+        "</div>"
+    )
 
 
 def replace_section(content: str, start: str, end: str, body: str) -> str:
@@ -450,17 +461,21 @@ def main() -> None:
     """Fetch live GitHub metrics and update README.md."""
     token = resolve_token()
     data = fetch_github_data(USERNAME, token)
+    now_ist = datetime.now(IST)
+    cache_ver = int(now_ist.timestamp())
     content = README_PATH.read_text(encoding="utf-8")
+    if SKY_START in content and SKY_END in content:
+        content = replace_section(content, SKY_START, SKY_END, render_sky_block(cache_ver))
     if SPOTLIGHT_START in content and SPOTLIGHT_END in content:
         content = replace_section(content, SPOTLIGHT_START, SPOTLIGHT_END, render_spotlight_block(data))
     if PROJECTS_START in content and PROJECTS_END in content:
         content = replace_section(content, PROJECTS_START, PROJECTS_END, render_projects_block(data))
     content = replace_section(content, WORKING_START, WORKING_END, render_working_block(data))
-    content = replace_section(content, STATS_START, STATS_END, render_stats_block(data))
+    content = replace_section(content, STATS_START, STATS_END, render_stats_block(data, cache_ver))
     README_PATH.write_text(content, encoding="utf-8")
     write_lang_bar_svg(data["languages"])
-    write_sky(xp=data["total_contributions"])
-    print("Updated PROJECTS, WORKING, STATS, lang-bar, and pixel-sky XP.")
+    write_sky(now_ist=now_ist, xp=data["total_contributions"])
+    print("Updated SKY, PROJECTS, WORKING, STATS, lang-bar, and pixel-sky XP.")
 
 
 if __name__ == "__main__":
