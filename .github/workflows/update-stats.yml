@@ -2,8 +2,8 @@ name: Update Profile Sky & Stats
 
 on:
   schedule:
-    # Refresh every 2 hours so the pixel-art sky tracks Morning/Day/Dusk/Night (IST)
-    - cron: "0 */2 * * *"
+    # Off-peak every 30 mins (:17 and :47) to avoid :00 cron drops and keep IST clock/phase accurate
+    - cron: "17,47 * * * *"
   push:
     branches:
       - main
@@ -13,6 +13,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-profile-main
+  cancel-in-progress: false
 
 jobs:
   update-profile:
@@ -39,6 +43,7 @@ jobs:
           if [ -n "$(git status --porcelain README.md assets/pixel-sky.svg assets/lang-bar.svg)" ]; then
             git add README.md assets/pixel-sky.svg assets/lang-bar.svg
             git commit -m "chore(profile): refresh pixel sky, tiles & contribution stats"
+            git pull --rebase origin main
             git push
           else
             echo "No profile changes detected."

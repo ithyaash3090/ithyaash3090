@@ -19,6 +19,8 @@ LANG_BAR_PATH = ROOT / "assets" / "lang-bar.svg"
 
 PROJECTS_PATH = ROOT / "projects.json"
 
+SPOTLIGHT_START = "<!-- SPOTLIGHT:START -->"
+SPOTLIGHT_END = "<!-- SPOTLIGHT:END -->"
 PROJECTS_START = "<!-- PROJECTS:START -->"
 PROJECTS_END = "<!-- PROJECTS:END -->"
 WORKING_START = "<!-- WORKING:START -->"
@@ -79,6 +81,9 @@ query($login: String!) {
         pushedAt
         isPrivate
         stargazerCount
+        latestRelease {
+          tagName
+        }
         primaryLanguage {
           name
         }
@@ -110,7 +115,7 @@ LANG_COLORS = {
 }
 
 REPO_NOTES = {
-    "ithyaash3090/Voice-Authentication": "Windows 11 offline voice logon (v3.0.0 release & docs)",
+    "ithyaash3090/Voice-Authentication": "Windows 11 offline voice logon (latest release & docs)",
     "ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV": "MIMIC-IV ICU deterioration ML & adaptive controller",
     "ithyaash3090/AI-Based-Fake-Identity-Detector-System": "Offline passport MRZ OCR, ELA forensics & ArcFace matching",
     "Intel-IoT-Club-2026-2027/intel-iot-club-website": "Next.js 16 club platform, navigation & accessibility QA",
@@ -155,8 +160,16 @@ def fetch_github_data(username: str, token: str) -> dict:
 
     # Active working repos (exclude the profile repo itself and private repos)
     active_repos = []
+    repo_meta: dict[str, dict] = {}
     for repo in repos:
-        if repo["isPrivate"] or repo["name"].lower() == username.lower():
+        if repo["isPrivate"]:
+            continue
+        release_tag = (repo.get("latestRelease") or {}).get("tagName")
+        repo_meta[repo["nameWithOwner"]] = {
+            "stars": repo["stargazerCount"],
+            "release": release_tag,
+        }
+        if repo["name"].lower() == username.lower():
             continue
         pushed_dt = datetime.fromisoformat(repo["pushedAt"].replace("Z", "+00:00")).astimezone(IST)
         active_repos.append(
@@ -228,6 +241,7 @@ def fetch_github_data(username: str, token: str) -> dict:
         "issues": contrib["totalIssueContributions"],
         "stars": total_stars,
         "active_repos": active_repos[:3],
+        "repo_meta": repo_meta,
         "repo_breakdown": repo_breakdown,
         "languages": languages,
     }
@@ -342,6 +356,10 @@ def render_stats_block(data: dict) -> str:
     for r in data["repo_breakdown"]:
         short = r["name"] if r["name"].startswith("Intel-") else r["name"].split("/", 1)[1]
         note = REPO_NOTES.get(r["name"], "ML / hackathon collaboration")
+        if r["name"] == "ithyaash3090/Voice-Authentication":
+            rel = (data.get("repo_meta", {}).get(r["name"]) or {}).get("release")
+            if rel:
+                note = f"Windows 11 offline voice logon ({rel} release & docs)"
         repo_table.append(
             f"| [`{short}`]({r['url']}) | `{r['commits']}` | `{r['prs']}` | `{r['reviews']}` | {note} |"
         )
@@ -364,12 +382,27 @@ def replace_section(content: str, start: str, end: str, body: str) -> str:
     return pattern.sub(lambda _: f"{start}\n{body}\n{end}", content, count=1)
 
 
-def render_projects_block() -> str:
+def render_spotlight_block(data: dict) -> str:
+    """Render the VoiceAuth live website spotlight synced with latest release tag."""
+    rel = (data.get("repo_meta", {}).get("ithyaash3090/Voice-Authentication") or {}).get("release") or "v3.0.1"
+    return (
+        f"> $\\color{{#38bdf8}}\\textsf{{\\textbf{{★ FEATURED LIVE WEBSITE}}}}$ — "
+        f"**[VoiceAuth {rel} Portal ↗](https://ithyaash3090.github.io/Voice-Authentication/)**\n"
+        ">\n"
+        "> Interactive product site with live lock-screen preview, dark/light toggle, Windows 11 x64 CPU installer (`VoiceAuth-Setup.exe`), and microphone calibration docs:\n"
+        '> <a href="https://ithyaash3090.github.io/Voice-Authentication/"><kbd>&nbsp;Open Live Website ↗&nbsp;</kbd></a>&nbsp;\n'
+        '> <a href="https://ithyaash3090.github.io/Voice-Authentication/guide.html"><kbd>&nbsp;Mic &amp; Setup Guide ↗&nbsp;</kbd></a>&nbsp;\n'
+        f'> <a href="https://github.com/ithyaash3090/Voice-Authentication/releases/latest"><kbd>&nbsp;Download {rel} ↗&nbsp;</kbd></a>'
+    )
+
+
+def render_projects_block(data: dict) -> str:
     """Render glossy, image-free interactive project tiles from projects.json."""
     projects = json.loads(PROJECTS_PATH.read_text(encoding="utf-8"))
     if not projects:
         return "_No featured repositories configured in `projects.json`._"
 
+    repo_meta = data.get("repo_meta", {})
     lines = ["<table>"]
     for idx in range(0, len(projects), 2):
         lines.append("  <tr>")
@@ -379,7 +412,13 @@ def render_projects_block() -> str:
         for p in pair:
             repo_url = f"https://github.com/{p['repo']}"
             badge = p["badge"].replace("&", r"\&")
-            status = p["status"].replace("&", r"\&")
+            raw_status = p["status"]
+            meta = repo_meta.get(p["repo"], {})
+            if p.get("auto_release") and meta.get("release"):
+                raw_status = f"● {meta['release']} LIVE"
+            elif p.get("auto_stars") and meta.get("stars") is not None:
+                raw_status = f"● {meta['stars']} STARS"
+            status = raw_status.replace("&", r"\&")
             bullets = "\n".join(f"          <li>{item}</li>" for item in p.get("details", []))
             lines.extend(
                 [
@@ -412,8 +451,10 @@ def main() -> None:
     token = resolve_token()
     data = fetch_github_data(USERNAME, token)
     content = README_PATH.read_text(encoding="utf-8")
+    if SPOTLIGHT_START in content and SPOTLIGHT_END in content:
+        content = replace_section(content, SPOTLIGHT_START, SPOTLIGHT_END, render_spotlight_block(data))
     if PROJECTS_START in content and PROJECTS_END in content:
-        content = replace_section(content, PROJECTS_START, PROJECTS_END, render_projects_block())
+        content = replace_section(content, PROJECTS_START, PROJECTS_END, render_projects_block(data))
     content = replace_section(content, WORKING_START, WORKING_END, render_working_block(data))
     content = replace_section(content, STATS_START, STATS_END, render_stats_block(data))
     README_PATH.write_text(content, encoding="utf-8")

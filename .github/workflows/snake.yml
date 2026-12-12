@@ -2,7 +2,8 @@ name: Generate Contribution Snake
 
 on:
   schedule:
-    - cron: "0 1 * * *"
+    # Off-peak minute :23 to avoid congested :00 queue delays
+    - cron: "23 1 * * *"
   workflow_dispatch:
 
 permissions:
