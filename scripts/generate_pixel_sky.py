@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+import html
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "assets" / "pixel-sky.svg"
@@ -454,13 +456,19 @@ def generate_svg(now_ist: datetime | None = None, xp: int = 783) -> str:
     ts_x = gw - text_pixel_width(ts_str, 1) - 8
     parts.extend(draw_pixel_text(ts_str, ts_x, 48, "#cbd5e1", None, scale=1))
 
-    return (
+    aria_label = html.escape(
+        f"Player Ithyaash S — {xp_str} — {p['mood']} ({ts_str})",
+        quote=True,
+    )
+    svg = (
         f'<svg width="{gw * scale}" height="{gh * scale}" viewBox="0 0 {gw} {gh}" '
         f'shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" '
-        f'role="img" aria-label="Player Ithyaash S — {xp_str} — {p["mood"]} ({ts_str})">\n'
+        f'role="img" aria-label="{aria_label}">\n'
         + "\n".join(parts)
         + "\n</svg>\n"
     )
+    ET.fromstring(svg)
+    return svg
 
 
 def write_sky(now_ist: datetime | None = None, xp: int = 783) -> Path:

@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
 import subprocess
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -327,13 +329,15 @@ def write_lang_bar_svg(languages: list[dict]) -> None:
         lx += item_w + 12
 
     LANG_BAR_PATH.parent.mkdir(parents=True, exist_ok=True)
+    aria_label = html.escape("Code Footprint Language Breakdown", quote=True)
     svg = (
         f'<svg width="{gw * scale}" height="{gh * scale}" viewBox="0 0 {gw} {gh}" '
         f'shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" '
-        f'role="img" aria-label="Code Footprint Language Breakdown">\n'
+        f'role="img" aria-label="{aria_label}">\n'
         + "\n".join(parts)
         + "\n</svg>\n"
     )
+    ET.fromstring(svg)
     LANG_BAR_PATH.write_text(svg, encoding="utf-8")
     print(f"Wrote {LANG_BAR_PATH}")
 
