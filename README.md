@@ -13,12 +13,12 @@ $ whoami --full
 user        : Ithyaash S (ithyaash3090)
 education   : B.Tech CCE @ Amrita Vishwa Vidyapeetham, Coimbatore
 building    : offline biometrics, ICU clinical ML & web engineering
-open_source : Intel IoT Club maintainer · active PR reviewer · MIT-licensed tools
+open_source : Intel IoT Club (AI Wing) member · active PR reviewer · MIT-licensed tools
 interests   : edge/CPU inference, LLMs, systems programming & hackathons
 motto       : ship real local-first software, not notebook-only demos
 ```
 
-I build local-first AI systems designed to run reliably on everyday hardware—from Windows 11 lock-screen voice authentication (`v3.0.1`) and offline passport forensics to clinical deterioration forecasting on MIMIC-IV. Beyond solo builds, I actively collaborate on open-source club platforms ([Intel IoT Club](https://github.com/Intel-IoT-Club-2026-2027/intel-iot-club-website)), review team PRs, and ship prototypes at AI/ML hackathons.
+I build local-first AI systems designed to run reliably on everyday hardware—from Windows 11 lock-screen voice authentication (`v3.0.1`) and offline passport forensics to clinical deterioration forecasting on MIMIC-IV. Beyond solo builds, I actively collaborate as a member in [Intel IoT Club](https://github.com/Intel-IoT-Club-2026-2027/intel-iot-club-website) (AI Wing), review team PRs, and ship prototypes at AI/ML hackathons.
 
 <!-- SPOTLIGHT:START -->
 > $\color{#38bdf8}\textsf{\textbf{★ FEATURED LIVE WEBSITE}}$ — **[VoiceAuth v3.0.1 Portal ↗](https://ithyaash3090.github.io/Voice-Authentication/)**
