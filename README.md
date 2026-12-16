@@ -1,6 +1,6 @@
 <!-- SKY:START -->
 <div align="center">
-  <img alt="8-bit Pixel Sky Timeline — Morning to Night (IST)" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/pixel-sky.svg?v=1797318402" width="100%" />
+  <img alt="8-bit Pixel Sky Timeline — Morning to Night (IST)" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/pixel-sky.svg?v=1797389848" width="100%" />
 </div>
 <!-- SKY:END -->
 
@@ -131,9 +131,9 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 <!-- WORKING:START -->
 | Repository | Focus | Stack | Last Active |
 | :--- | :--- | :--- | :--- |
+| [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | MIMIC-IV Clinical Deterioration Forecasting & Bounded Adaptive ICU Ventilator Controller | `Python` | `15 Dec 2026` |
 | [`Voice-Authentication`](https://github.com/ithyaash3090/Voice-Authentication) | Offline Windows 11 Biometric Voice Logon Engine (Vosk + ECAPA-TDNN ONNX + Spectral Liveness) | `Python` | `14 Dec 2026` |
 | [`AI-Based-Fake-Identity-Detector-System`](https://github.com/ithyaash3090/AI-Based-Fake-Identity-Detector-System) | Offline Passport Verification & ArcFace Biometric Matching Engine | `Python` | `13 Dec 2026` |
-| [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | MIMIC-IV Clinical Deterioration Forecasting & Bounded Adaptive ICU Ventilator Controller | `Python` | `12 Dec 2026` |
 <!-- WORKING:END -->
 
 ---
@@ -169,7 +169,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 </details>
 
 <div align="center">
-  <img alt="Code Footprint — Language Breakdown" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/lang-bar.svg?v=1797318402" width="100%" />
+  <img alt="Code Footprint — Language Breakdown" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/lang-bar.svg?v=1797389848" width="100%" />
 </div>
 <!-- STATS:END -->
 
