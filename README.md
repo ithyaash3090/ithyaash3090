@@ -1,6 +1,6 @@
 <!-- SKY:START -->
 <div align="center">
-  <img alt="8-bit Pixel Sky Timeline — Morning to Night (IST)" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/pixel-sky.svg?v=1797431156" width="100%" />
+  <img alt="8-bit Pixel Sky Timeline — Morning to Night (IST)" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/pixel-sky.svg?v=1797459774" width="100%" />
 </div>
 <!-- SKY:END -->
 
@@ -131,7 +131,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 <!-- WORKING:START -->
 | Repository | Focus | Stack | Last Active |
 | :--- | :--- | :--- | :--- |
-| [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | MIMIC-IV Clinical Deterioration Forecasting & Bounded Adaptive ICU Ventilator Controller | `Python` | `15 Dec 2026` |
+| [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | MIMIC-IV Clinical Deterioration Forecasting & Bounded Adaptive ICU Ventilator Controller | `Python` | `16 Dec 2026` |
 | [`Voice-Authentication`](https://github.com/ithyaash3090/Voice-Authentication) | Offline Windows 11 Biometric Voice Logon Engine (Vosk + ECAPA-TDNN ONNX + Spectral Liveness) | `Python` | `14 Dec 2026` |
 | [`AI-Based-Fake-Identity-Detector-System`](https://github.com/ithyaash3090/AI-Based-Fake-Identity-Detector-System) | Offline Passport Verification & ArcFace Biometric Matching Engine | `Python` | `13 Dec 2026` |
 <!-- WORKING:END -->
@@ -153,7 +153,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 ### Contributions &amp; Code Footprint
 
 <!-- STATS:START -->
-> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`877` contributions** · **`476` commits** · **`113` pull requests** · **`45` PR reviews** · **`236` issues** · **`15` stars**
+> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`905` contributions** · **`488` commits** · **`115` pull requests** · **`45` PR reviews** · **`248` issues** · **`16` stars**
 
 <details open>
 <summary><strong>Contribution Details by Repository</strong> — commits, PRs &amp; code reviews</summary>
@@ -161,7 +161,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 | Repository | Commits | Pull Requests | PR Reviews | Role / Area |
 | :--- | :---: | :---: | :---: | :--- |
 | [`Voice-Authentication`](https://github.com/ithyaash3090/Voice-Authentication) | `223` | `65` | `6` | Windows 11 offline voice logon (v3.0.1 release & docs) |
-| [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | `154` | `25` | `35` | MIMIC-IV ICU deterioration ML & adaptive controller |
+| [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | `166` | `27` | `35` | MIMIC-IV ICU deterioration ML & adaptive controller |
 | [`Intel-IoT-Club-2026-2027/intel-iot-club-website`](https://github.com/Intel-IoT-Club-2026-2027/intel-iot-club-website) | `51` | `16` | `0` | Next.js 16 club platform, navigation & accessibility QA |
 | [`AI-Based-Fake-Identity-Detector-System`](https://github.com/ithyaash3090/AI-Based-Fake-Identity-Detector-System) | `22` | `5` | `4` | Offline passport MRZ OCR, ELA forensics & ArcFace matching |
 | [`ML-HACK`](https://github.com/pranavprasad25/ML-HACK) | `4` | `1` | `0` | ML / hackathon collaboration |
@@ -169,7 +169,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 </details>
 
 <div align="center">
-  <img alt="Code Footprint — Language Breakdown" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/lang-bar.svg?v=1797431156" width="100%" />
+  <img alt="Code Footprint — Language Breakdown" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/lang-bar.svg?v=1797459774" width="100%" />
 </div>
 <!-- STATS:END -->
 
