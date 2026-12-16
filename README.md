@@ -1,6 +1,6 @@
 <!-- SKY:START -->
 <div align="center">
-  <img alt="8-bit Pixel Sky Timeline — Morning to Night (IST)" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/pixel-sky.svg?v=1797389848" width="100%" />
+  <img alt="8-bit Pixel Sky Timeline — Morning to Night (IST)" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/pixel-sky.svg?v=1797431156" width="100%" />
 </div>
 <!-- SKY:END -->
 
@@ -169,7 +169,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 </details>
 
 <div align="center">
-  <img alt="Code Footprint — Language Breakdown" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/lang-bar.svg?v=1797389848" width="100%" />
+  <img alt="Code Footprint — Language Breakdown" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/lang-bar.svg?v=1797431156" width="100%" />
 </div>
 <!-- STATS:END -->
 
