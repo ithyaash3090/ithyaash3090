@@ -1,6 +1,6 @@
 <!-- SKY:START -->
 <div align="center">
-  <img alt="8-bit Pixel Sky Timeline — Morning to Night (IST)" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/pixel-sky.svg?v=1797617309" width="100%" />
+  <img alt="8-bit Pixel Sky Timeline — Morning to Night (IST)" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/pixel-sky.svg?v=1797631222" width="100%" />
 </div>
 <!-- SKY:END -->
 
@@ -153,7 +153,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 ### Contributions &amp; Code Footprint
 
 <!-- STATS:START -->
-> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`960` contributions** · **`513` commits** · **`116` pull requests** · **`49` PR reviews** · **`260` issues** · **`16` stars**
+> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`962` contributions** · **`513` commits** · **`116` pull requests** · **`49` PR reviews** · **`260` issues** · **`16` stars**
 
 <details open>
 <summary><strong>Contribution Details by Repository</strong> — commits, PRs &amp; code reviews</summary>
@@ -169,7 +169,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 </details>
 
 <div align="center">
-  <img alt="Code Footprint — Language Breakdown" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/lang-bar.svg?v=1797617309" width="100%" />
+  <img alt="Code Footprint — Language Breakdown" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/lang-bar.svg?v=1797631222" width="100%" />
 </div>
 <!-- STATS:END -->
 
