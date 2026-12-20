@@ -2146,8 +2146,8 @@
 <rect x="118" y="51" width="1" height="1" fill="#1e3a8a"/>
 <rect x="119" y="51" width="1" height="1" fill="#1e3a8a"/>
 <rect x="120" y="51" width="1" height="1" fill="#1e3a8a"/>
-<rect x="114" y="50" width="3" height="3" fill="#ffffff"/>
-<rect x="115" y="50" width="1" height="3" fill="#fbbf24"><animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite"/></rect>
+<rect x="24" y="50" width="3" height="3" fill="#ffffff"/>
+<rect x="25" y="50" width="1" height="3" fill="#fbbf24"><animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite"/></rect>
 <rect x="42" y="52" width="1" height="1" fill="#94a3b8"/>
 <rect x="68" y="52" width="1" height="1" fill="#94a3b8"/>
 <rect x="94" y="52" width="1" height="1" fill="#94a3b8"/>
