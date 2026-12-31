@@ -1,6 +1,6 @@
 <!-- SKY:START -->
 <div align="center">
-  <img alt="8-bit Pixel Sky Timeline — Morning to Night (IST)" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/pixel-sky.svg?v=1798656208" width="100%" />
+  <img alt="8-bit Pixel Sky Timeline — Morning to Night (IST)" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/pixel-sky.svg?v=1798675629" width="100%" />
 </div>
 <!-- SKY:END -->
 
@@ -131,9 +131,9 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 <!-- WORKING:START -->
 | Repository | Focus | Stack | Last Active |
 | :--- | :--- | :--- | :--- |
+| [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | MIMIC-IV Clinical Deterioration Forecasting & Bounded Adaptive ICU Ventilator Controller | `Python` | `31 Dec 2026` |
 | [`Demeter-Forest-Guard`](https://github.com/ithyaash3090/Demeter-Forest-Guard) | Active development | `Python` | `27 Dec 2026` |
 | [`TaskDive-AI-Agent-Hackathon-2026`](https://github.com/ithyaash3090/TaskDive-AI-Agent-Hackathon-2026) | TaskDive — Zero-egress, hybrid UIA + local VLM autonomous desktop agent with tokenized PII redaction, HITL safety gates, and interactive sandbox replay (AI Agent Hackathon 2026). | `Python` | `27 Dec 2026` |
-| [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | MIMIC-IV Clinical Deterioration Forecasting & Bounded Adaptive ICU Ventilator Controller | `Python` | `22 Dec 2026` |
 <!-- WORKING:END -->
 
 ---
@@ -153,7 +153,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 ### Contributions &amp; Code Footprint
 
 <!-- STATS:START -->
-> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`1,220` contributions** · **`652` commits** · **`195` pull requests** · **`49` PR reviews** · **`260` issues** · **`21` stars**
+> $\color{#34d399}\textsf{\textbf{★ 12-MONTH HIGHLIGHTS}}$ — **`1,224` contributions** · **`655` commits** · **`196` pull requests** · **`49` PR reviews** · **`260` issues** · **`21` stars**
 
 <details open>
 <summary><strong>Contribution Details by Repository</strong> — commits, PRs &amp; code reviews</summary>
@@ -161,7 +161,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 | Repository | Commits | Pull Requests | PR Reviews | Role / Area |
 | :--- | :---: | :---: | :---: | :--- |
 | [`Voice-Authentication`](https://github.com/ithyaash3090/Voice-Authentication) | `223` | `65` | `6` | Windows 11 offline voice logon (v3.0.1 release & docs) |
-| [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | `192` | `29` | `35` | MIMIC-IV ICU deterioration ML & adaptive controller |
+| [`AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV`](https://github.com/ithyaash3090/AI-Predictive-and-Adaptive-Ventilator-System-MIMIC-IV) | `194` | `30` | `35` | MIMIC-IV ICU deterioration ML & adaptive controller |
 | [`Demeter-Forest-Guard`](https://github.com/ithyaash3090/Demeter-Forest-Guard) | `80` | `38` | `0` | ML / hackathon collaboration |
 | [`TaskDive-AI-Agent-Hackathon-2026`](https://github.com/ithyaash3090/TaskDive-AI-Agent-Hackathon-2026) | `43` | `40` | `0` | ML / hackathon collaboration |
 | [`Intel-IoT-Club-2026-2027/intel-iot-club-website`](https://github.com/Intel-IoT-Club-2026-2027/intel-iot-club-website) | `51` | `16` | `0` | Next.js 16 club platform, navigation & accessibility QA |
@@ -169,7 +169,7 @@ Click any tile's drawer to expand its architecture, benchmarks, or endpoints inl
 </details>
 
 <div align="center">
-  <img alt="Code Footprint — Language Breakdown" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/lang-bar.svg?v=1798656208" width="100%" />
+  <img alt="Code Footprint — Language Breakdown" src="https://raw.githubusercontent.com/ithyaash3090/ithyaash3090/main/assets/lang-bar.svg?v=1798675629" width="100%" />
 </div>
 <!-- STATS:END -->
 
